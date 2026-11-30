@@ -88,7 +88,16 @@ legend{padding:0 6px;font-weight:500;color:var(--head)}
 .steps li{flex:1 1 300px;display:flex;gap:14px}
 .steps li>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terre);color:#FFFDF8;display:grid;place-items:center;font-weight:500}
 .steps strong{display:block;color:var(--head)}
-.conf{max-width:820px}.conf h3{font-size:22px;margin:18px 0 4px}.conf p,.conf ul{margin:0 0 8px}.conf ul{padding-left:20px}
+.conf{max-width:820px;padding-top:8px;padding-bottom:40px}
+.conf details{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.conf summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 28px 16px 0;position:relative;color:var(--head)}
+.conf summary::-webkit-details-marker{display:none}
+.conf summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--accT)}
+.conf details[open] summary::after{content:"−"}
+.conf .ct{font:500 16px "DM Sans",sans-serif}
+.conf .cs{font-size:13.5px;color:var(--mute)}
+.conf .cbody{padding:0 0 18px;font-size:14.5px}
+.conf .cbody>p:first-child{margin-top:0}.conf h3{font-size:19px;margin:16px 0 4px}.conf p,.conf ul{margin:0 0 8px}.conf ul{padding-left:20px}
 footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{padding-block:30px;font-size:14px}footer a{color:#FFFDF8}
 [hidden]{display:none!important}
 .step{display:flex;align-items:center;gap:10px;margin:4px 0 -4px;font:500 15px "DM Sans",sans-serif;color:var(--head)}
@@ -238,8 +247,10 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   </div>
 </section>
 
-<section class="wrap band conf" id="confidentialite">
-  <h2>Confidentialité et avertissement</h2>
+<section class="wrap conf" id="confidentialite">
+  <details id="confDetails">
+    <summary><span class="ct">Confidentialité et avertissement</span><span class="cs">Données utilisées, durée de conservation, vos droits</span></summary>
+    <div class="cbody">
   <p>Aligné·e est un outil de réflexion personnelle fondé sur la numérologie. Il n'a pas de valeur scientifique démontrée. Il ne remplace ni un avis médical ou psychologique, ni un bilan de compétences, ni une orientation professionnelle, et ne doit pas servir à recruter, évaluer ou sélectionner une personne. Les scores de compatibilité métiers sont indicatifs.</p>
   <h3>Responsable</h3><p>David Girol Garcia · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></p>
   <h3>Données utilisées et finalité</h3>
@@ -251,6 +262,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   <p>Le traitement de votre demande n'est pas enregistré. Une copie de l'email envoyé reste dans la boîte d'envoi du responsable 30 jours au plus, puis elle est supprimée. Si vous répondez à l'email, votre réponse est conservée le temps de la bêta.</p>
   <h3>Vos droits</h3>
   <p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, et retirer votre consentement, en écrivant au responsable. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">autoriteprotectiondonnees.be</a>).</p>
+    </div>
+  </details>
 </section>
 </main>
 
@@ -350,6 +363,10 @@ const opts=`<option value="">Aucun</option>`+Object.entries(MET).map(([g,o])=>`<
 for(const id of ["m1","m2","m3"])$(id).innerHTML=opts;
 const typeV=()=>document.querySelector("input[name=type]:checked").value;
 const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()==="pro"?"Recevoir mon portrait pro par email":"Recevoir mon portrait par email"};
+
+const openConf=()=>{const d=$("confDetails");if(d)d.open=true};
+document.querySelectorAll('a[href="#confidentialite"]').forEach(a=>a.addEventListener("click",openConf));
+if(location.hash==="#confidentialite")openConf();
 const LABS={"Étudiant ou en orientation":["Vos études ou votre domaine","Ce que vous étudiez, vos stages, vos activités"],"En recherche d'emploi":["Votre dernier métier ou fonction","Les tâches de votre dernier poste"],"En réflexion ou en reconversion":["Votre métier actuel ou le dernier","Vos tâches principales"]};
 $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier ou fonction actuelle","Vos tâches principales"];$("jobLab").textContent=l[0];$("tachesLab").textContent=l[1]});
 {const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="pro")document.querySelector("input[name=type][value=pro]").checked=true}
