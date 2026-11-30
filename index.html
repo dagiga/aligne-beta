@@ -105,6 +105,10 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pick .card::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--acc);justify-self:end;margin-bottom:-26px}
 .pick input:checked+.card::before{background:var(--terre);border-color:var(--terre);box-shadow:inset 0 0 0 4px var(--paper)}
 .hint{margin:-2px 0 0;font-size:13px;color:var(--mute)}
+.exb{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--cta);color:var(--ink);border-radius:999px;padding:2px 10px;font:500 12px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pvb.me{background:#D4E8D6;color:#24452A}
 .upsell{margin-top:14px;background:var(--alt);border-radius:14px;padding:16px 18px}
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
@@ -131,10 +135,10 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     </form>
   </div>
   <div class="preview" aria-live="polite">
-    <p class="note" style="color:#E8C9A0" id="pvLab">Exemple d'aperçu : 25/02/1980</p>
+    <div class="pvhead"><p class="note" style="color:#E8C9A0" id="pvLab">Exemple fictif : personne née le 25/02/1980</p><span class="pvb" id="pvBadge">Exemple</span></div>
     <svg id="pvTri" viewBox="0 0 520 300" role="img" aria-label="Triangle de résonance"></svg>
     <div class="nums" id="pvNums"></div>
-    <div class="top3"><p class="note" style="font-weight:500">Vos 3 métiers les plus alignés</p><div id="pvTop"></div><p class="note" style="margin-top:10px">Le portrait pro classe les 10 premiers et commente ceux que vous envisagez.</p></div>
+    <div class="top3"><p class="note" style="font-weight:500" id="pvTopH">Ses 3 métiers les plus alignés (exemple)</p><div id="pvTop"></div><p class="note" style="margin-top:10px">Le portrait pro classe les 10 premiers et commente ceux que vous envisagez.</p></div>
   </div>
 </section>
 
@@ -184,22 +188,22 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           <legend>Où en êtes-vous ?</legend>
           <label for="sit">Votre situation<select id="sit"><option value="">Non précisée</option><option>En poste</option><option>En réflexion ou en reconversion</option><option>En recherche d'emploi</option><option>Indépendant ou en création d'activité</option><option>Étudiant ou en orientation</option></select></label>
           <div class="two">
-            <label for="job"><span id="jobLab">Métier ou fonction actuelle</span><input id="job" type="text" maxlength="80" placeholder="Infirmière en maison de repos"></label>
-            <label for="secteur">Secteur et type de structure<input id="secteur" type="text" maxlength="150" placeholder="Soins, petite équipe, horaires variables"></label>
+            <label for="job"><span id="jobLab">Métier ou fonction actuelle</span><input id="job" type="text" maxlength="80" placeholder="Ex. : comptable"></label>
+            <label for="secteur">Secteur et type de structure<input id="secteur" type="text" maxlength="150" placeholder="Ex. : PME de 20 personnes, bureau"></label>
           </div>
         </fieldset>
         <fieldset style="margin-top:14px">
           <legend>Votre quotidien</legend>
-          <label for="taches"><span id="tachesLab">Vos tâches principales</span><textarea id="taches" rows="2" maxlength="250" placeholder="Soins, accueil des familles, coordination avec les médecins…"></textarea></label>
+          <label for="taches"><span id="tachesLab">Vos tâches principales</span><textarea id="taches" rows="2" maxlength="250" placeholder="Ex. : clôtures mensuelles, échanges avec les clients, encodage…"></textarea></label>
           <div class="two">
-            <label for="plait">Ce qui vous plaît<textarea id="plait" rows="2" maxlength="200" placeholder="Le contact humain, se sentir utile…"></textarea></label>
-            <label for="pese">Ce qui vous pèse<textarea id="pese" rows="2" maxlength="200" placeholder="Le manque de temps, les horaires…"></textarea></label>
+            <label for="plait">Ce qui vous plaît<textarea id="plait" rows="2" maxlength="200" placeholder="Ex. : la rigueur, l'entraide dans l'équipe…"></textarea></label>
+            <label for="pese">Ce qui vous pèse<textarea id="pese" rows="2" maxlength="200" placeholder="Ex. : la pression des échéances…"></textarea></label>
           </div>
         </fieldset>
         <fieldset style="margin-top:14px">
           <legend>Votre question</legend>
           <label for="but">Ce que vous attendez de ce portrait<select id="but"><option value="">Non précisé</option><option>Mieux vivre mon poste actuel</option><option>Évoluer dans mon métier</option><option>Changer de métier</option><option>Créer ou développer mon activité</option><option>Choisir des études ou une orientation</option></select></label>
-          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="J'hésite entre rester dans le soin et me former au coaching…"></textarea></label>
+          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="Ex. : j'hésite entre me spécialiser et changer de voie…"></textarea></label>
           <div>
             <p style="margin:0 0 6px;font-size:15px;color:var(--head)">Jusqu'à 3 métiers que vous envisagez, pour un score détaillé</p>
             <div class="three"><select id="m1" aria-label="Métier envisagé 1"></select><select id="m2" aria-label="Métier envisagé 2"></select><select id="m3" aria-label="Métier envisagé 3"></select></div>
@@ -224,13 +228,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 
 <section class="wrap band" id="contenu">
-  <h2>Ce que vous trouverez dans le portrait pro</h2>
-  <p class="lead" style="margin:0">Quatre extraits d'un exemple de rapport.</p>
+  <h2>À quoi ressemble un portrait pro</h2>
+  <p class="lead" style="margin:0">Quatre extraits du portrait pro de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et vos scores seront différents.</p>
   <div class="ex">
-    <div class="exc alt"><h3>À retenir</h3><div class="three" style="font-size:15px"><div><p class="note" style="font-weight:500">Forces</p>Écoute fine<br>Recul<br>Sens du service</div><div><p class="note" style="font-weight:500">Défis</p>Douter longtemps<br>S'oublier<br>Se replier</div><div><p class="note" style="font-weight:500">Clé principale</p><span style="font:italic 400 20px/1.35 'Cormorant Garamond',serif">Un temps seul chaque jour pour retrouver votre calme.</span></div></div></div>
-    <div class="exc"><h3>Un métier envisagé, analysé</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="flex:none;width:92px;height:92px;border-radius:50%;border:10px solid var(--ok);display:grid;place-items:center;font:600 26px 'Cormorant Garamond',serif">74 %</span><div style="flex:1 1 200px;font-size:14.5px;display:grid;gap:6px"><strong style="font-size:17px">Infirmier, infirmière</strong><span>Motivation 80 · Action 80 · Pensée 50 · Direction 80</span><span class="chip" style="background:var(--ok);justify-self:start">Aligné âme + expression</span></div></div></div>
-    <div class="exc"><h3>Votre travail actuel</h3><div style="display:grid;gap:8px;font-size:15px"><div><span style="display:inline-block;width:100px">Esprit</span><span class="chip" style="background:var(--ok)">nourrie</span></div><div><span style="display:inline-block;width:100px">Âme</span><span class="chip" style="background:var(--accT)">partielle</span></div><div><span style="display:inline-block;width:100px">Expression</span><span class="chip" style="background:var(--low)">contrariée</span></div><p class="note" style="font-size:14.5px;color:var(--soft)">Avec ce que vous pouvez ajuster vous-même, et ce que vous pouvez demander à votre responsable.</p></div></div>
-    <div class="exc"><h3>Votre plan de développement</h3><div class="three" style="font-size:14px"><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">Ce mois-ci</strong><br>Repérer les tâches qui vous fatiguent.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 3 mois</strong><br>Demander un entretien d'ajustement.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 6 mois</strong><br>Suivre une formation courte.</div></div></div>
+    <div class="exc alt"><h3>À retenir<span class="exb">Exemple</span></h3><div class="three" style="font-size:15px"><div><p class="note" style="font-weight:500">Forces</p>Écoute fine<br>Recul<br>Sens du service</div><div><p class="note" style="font-weight:500">Défis</p>Douter longtemps<br>S'oublier<br>Se replier</div><div><p class="note" style="font-weight:500">Clé principale</p><span style="font:italic 400 20px/1.35 'Cormorant Garamond',serif">Un temps seul chaque jour pour retrouver votre calme.</span></div></div></div>
+    <div class="exc"><h3>Un métier envisagé par Camille<span class="exb">Exemple</span></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="flex:none;width:92px;height:92px;border-radius:50%;border:10px solid var(--ok);display:grid;place-items:center;font:600 26px 'Cormorant Garamond',serif">74 %</span><div style="flex:1 1 200px;font-size:14.5px;display:grid;gap:6px"><strong style="font-size:17px">Infirmier, infirmière</strong><span>Motivation 80 · Action 80 · Pensée 50 · Direction 80</span><span class="chip" style="background:var(--ok);justify-self:start">Aligné âme + expression</span></div></div></div>
+    <div class="exc"><h3>Son travail actuel<span class="exb">Exemple</span></h3><div style="display:grid;gap:8px;font-size:15px"><div><span style="display:inline-block;width:100px">Esprit</span><span class="chip" style="background:var(--ok)">nourrie</span></div><div><span style="display:inline-block;width:100px">Âme</span><span class="chip" style="background:var(--accT)">partielle</span></div><div><span style="display:inline-block;width:100px">Expression</span><span class="chip" style="background:var(--low)">contrariée</span></div><p class="note" style="font-size:14.5px;color:var(--soft)">Avec ce que vous pouvez ajuster vous-même, et ce que vous pouvez demander à votre responsable.</p></div></div>
+    <div class="exc"><h3>Son plan de développement<span class="exb">Exemple</span></h3><div class="three" style="font-size:14px"><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">Ce mois-ci</strong><br>Repérer les tâches qui vous fatiguent.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 3 mois</strong><br>Demander un entretien d'ajustement.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 6 mois</strong><br>Suivre une formation courte.</div></div></div>
   </div>
 </section>
 
@@ -332,13 +336,13 @@ const DOM={};for(const g in MET)for(const n in MET[g])DOM[norm(n)]=g;
 
 const $=id=>document.getElementById(id);
 function preview(txt){const p=parseDate(txt);if(!p)return false;const N=compute(p,true),{B}=cues(N);state={N,B};
-  $("pvLab").textContent="Votre aperçu : "+p.txt;
+  $("pvLab").textContent="Votre aperçu : "+p.txt;$("pvBadge").textContent="Votre aperçu";$("pvBadge").classList.add("me");$("pvTopH").textContent="Vos 3 métiers les plus alignés";
   $("pvTri").innerHTML=yantraInner(520,300);
   $("pvNums").innerHTML=DIMS.map(([k,l])=>`<div class="num" style="--dc:${DHEX[k]}">${l}<b>${N[k]}</b>${esc(REF[B[k]].t)}</div>`).join("");
   const rank=Object.values(VEC).map(e=>scoreRow(e.nom,e.v,N)).sort((a,b)=>b.score-a.score||b.ax.ame-a.ax.ame||b.ax.expression-a.ax.expression).slice(0,3);
   $("pvTop").innerHTML=rank.map(r=>`<div class="row"><span>${esc(r.nom)}</span><span class="bar"><i style="width:${r.score}%"></i></span><strong>${r.score} %</strong></div>`).join("");
   return p}
-preview("25/02/1980");$("pvLab").textContent="Exemple d'aperçu : 25/02/1980";
+preview("25/02/1980");$("pvLab").textContent="Exemple fictif : personne née le 25/02/1980";$("pvBadge").textContent="Exemple";$("pvBadge").classList.remove("me");$("pvTopH").textContent="Ses 3 métiers les plus alignés (exemple)";
 $("tryForm").addEventListener("submit",e=>{e.preventDefault();const p=preview($("tryDate").value);
   $("tryMsg").textContent=p?"Calcul immédiat dans votre navigateur : rien n'est envoyé.":"Date attendue au format JJ/MM/AAAA, par exemple 25/02/1980.";
   if(p){$("date").value=p.txt}});
