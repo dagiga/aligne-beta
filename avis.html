@@ -91,6 +91,27 @@ legend{padding:0 6px;font-weight:500;color:var(--head)}
 .steps strong{display:block;color:var(--head)}
 .conf{max-width:820px}.conf h3{font-size:22px;margin:18px 0 4px}.conf p,.conf ul{margin:0 0 8px}.conf ul{padding-left:20px}
 footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{padding-block:30px;font-size:14px}footer a{color:#FFFDF8}
+[hidden]{display:none!important}
+.step{display:flex;align-items:center;gap:10px;margin:4px 0 -4px;font:500 15px "DM Sans",sans-serif;color:var(--head)}
+.step i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--terre);color:#FFFDF8;display:grid;place-items:center;font-size:14px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pick label{display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none;width:1px;min-height:0}
+.pick .card{display:grid;align-content:start;gap:6px;height:100%;border:2px solid var(--hair);border-radius:16px;padding:16px 16px 14px;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+.pick .card b{font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--head);padding-right:28px}
+.pick .card em{font-style:normal;color:var(--soft)}
+.pick .card small{color:var(--accT);font-weight:500;font-size:13px}
+.pick input:checked+.card{border-color:var(--terre);background:var(--paper);box-shadow:0 0 0 3px rgba(107,74,42,.12)}
+.pick input:focus-visible+.card{outline:2px solid var(--cta);outline-offset:3px}
+.pick .card::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--acc);justify-self:end;margin-bottom:-26px}
+.pick input:checked+.card::before{background:var(--terre);border-color:var(--terre);box-shadow:inset 0 0 0 4px var(--paper)}
+.hint{margin:-2px 0 0;font-size:13px;color:var(--mute)}
+.exb{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--cta);color:var(--ink);border-radius:999px;padding:2px 10px;font:500 12px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pvb.me{background:#D4E8D6;color:#24452A}
+.upsell{margin-top:14px;background:var(--alt);border-radius:14px;padding:16px 18px}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -158,13 +179,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     <label for="prenom" id="lPrenom" class="hide">Prénom à afficher<input id="prenom" maxlength="40" autocomplete="given-name"></label>
 
     <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
-    <p class="note">Vos réponses sont enregistrées avec votre code bêta dans le tableau de suivi de la bêta, consulté uniquement par le responsable d'Aligné·e. Elles ne sont ni publiées ni transmises, sauf la citation que vous acceptez ci-dessus. Pour les faire supprimer : <a href="mailto:david@vastuenergie.be">david@vastuenergie.be</a>.</p>
+    <p class="note">Vos réponses sont enregistrées avec votre code bêta dans le tableau de suivi de la bêta, consulté uniquement par le responsable d'Aligné·e. Elles ne sont ni publiées ni transmises, sauf la citation que vous acceptez ci-dessus. Pour les faire supprimer : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a>.</p>
     <button class="btn" id="go" type="submit">Envoyer mon avis</button>
     <p class="msg" id="msg" role="status"></p>
   </form>
   <div class="done hide" id="done"><strong>Merci pour votre avis !</strong> Il a bien été enregistré. Vous pouvez donner un avis sur un autre portrait à tout moment.</div>
 </main>
-<footer><div class="wrap">Aligné·e · bêta · contact : <a href="mailto:david@vastuenergie.be">david@vastuenergie.be</a></div></footer>
+<footer><div class="wrap">Aligné·e · bêta · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></div></footer>
 
 <script>
 const WEBHOOK_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-avis";
