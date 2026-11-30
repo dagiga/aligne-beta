@@ -356,7 +356,6 @@ $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier 
 
 for(const r of document.querySelectorAll("input[name=type]"))r.addEventListener("change",sync);sync();
 for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("click",()=>{document.querySelector(`input[name=type][value=${b.dataset.pick}]`).checked=true;sync();$("commande").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("code").focus({preventScroll:true}),400)});
-const ctxTxt=()=>[["Secteur et structure","secteur"],["Tâches ou activités","taches"],["Ce qui plaît","plait"],["Ce qui pèse","pese"],["Attente","but"],["Précision","precision"]].map(([l,id])=>{const v=$(id).value.trim().replace(/\s+/g," ").replace(/[.\s]+$/,"");return v?l+" : "+v+".":""}).filter(Boolean).join(" ");
 const upsell=code=>`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait pro applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait pro</a></div></div>`;
 let busy=false;
 $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("msg");m.className="msg err";
@@ -367,7 +366,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:pro?ctxTxt():"",metiers:pro?["m1","m2","m3"].map(id=>$(id).value).filter(Boolean):[]};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?["m1","m2","m3"].map(id=>$(id).value).filter(Boolean):[]};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
