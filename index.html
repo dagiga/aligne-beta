@@ -370,7 +370,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
-    if(r.ok&&j.ok){$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait pro":"portrait"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${pro?"":upsell(body.code)}`;return}
+    if(r.ok&&j.ok){$("contenu").hidden=true;document.querySelectorAll('a[href="#contenu"]').forEach(a=>a.hidden=true);$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait pro":"portrait"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${pro?"":upsell(body.code)}`;return}
     m.className="msg err";m.textContent=j.error||"La demande n'a pas abouti. Réessayez dans un moment."}
   catch(err){m.className="msg err";m.textContent="Le service est momentanément injoignable. Réessayez dans un moment."}
   busy=false;$("send").disabled=false});
