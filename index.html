@@ -136,7 +136,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   <div>
     <p class="eyebrow">Portrait de numérologie · méthode de résonance</p>
     <h1>Vos forces, vos élans et votre voie, lus dans votre date de naissance.</h1>
-    <p class="lead">Découvrez gratuitement vos quatre nombres et les trois métiers qui vous ressemblent le plus. Puis recevez votre portrait complet en PDF, par email.</p>
+    <p class="lead">Découvrez gratuitement vos quatre nombres et les trois métiers qui vous ressemblent le plus. Puis recevez votre portrait professionnel ou votre portrait intérieur en PDF, par email.</p>
     <form class="try" id="tryForm" novalidate>
       <label for="tryDate">Votre date de naissance<input id="tryDate" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" autocomplete="bday"></label>
       <button class="btn" type="submit">Voir mes nombres</button>
@@ -147,7 +147,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     <div class="pvhead"><p class="note" style="color:#E8C9A0" id="pvLab">Exemple fictif : personne née le 25/02/1980</p><span class="pvb" id="pvBadge">Exemple</span></div>
     <svg id="pvTri" viewBox="0 0 520 300" role="img" aria-label="Triangle de résonance"></svg>
     <div class="nums" id="pvNums"></div>
-    <div class="top3"><p class="note" style="font-weight:500" id="pvTopH">Ses 3 métiers les plus alignés (exemple)</p><div id="pvTop"></div><p class="note" style="margin-top:10px">Le portrait pro classe les 10 premiers et commente ceux que vous envisagez.</p></div>
+    <div class="top3"><p class="note" style="font-weight:500" id="pvTopH">Ses 3 métiers les plus alignés (exemple)</p><div id="pvTop"></div><p class="note" style="margin-top:10px">Le portrait professionnel classe les 10 premiers et commente ceux que vous envisagez.</p></div>
   </div>
 </section>
 
@@ -160,12 +160,12 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     <article class="offer"><h3>Découverte</h3><p class="price">Gratuit</p><p style="margin:0;font-size:15px;color:var(--soft)">Un premier regard sur vos énergies, à l'écran.</p>
       <ul><li>Vos 4 nombres et leur sens</li><li>Le triangle de résonance</li><li>Vos 3 métiers les plus alignés</li></ul>
       <a class="btn ghost" href="#tryForm">Essayer maintenant</a></article>
-    <article class="offer"><h3>Mon portrait</h3><p class="price">Offert<small>pendant la bêta</small></p><p style="margin:0;font-size:15px;color:var(--soft)">Votre façon de penser, d'aimer, d'agir et d'évoluer.</p>
-      <ul><li>« À retenir » : forces, défis, clé</li><li>Vos 4 dimensions, avec des exemples concrets</li><li>Vos tiraillements et leurs clés d'équilibre</li><li>Pistes d'évolution et pratiques</li><li>Vos 3 métiers les plus alignés</li><li>PDF par email</li></ul>
-      <button class="btn ghost" type="button" data-pick="profil">Demander mon portrait</button></article>
-    <article class="offer main"><span class="badge">Le plus complet</span><h3>Mon portrait pro</h3><p class="price">Offert<small>pendant la bêta</small></p><p style="margin:0;font-size:15px;color:var(--soft)">Où vous épanouir au travail, et comment y arriver.</p>
+    <article class="offer main"><span class="badge">Le plus complet</span><h3>Portrait professionnel</h3><p class="price">Offert<small>pendant la bêta</small></p><p style="margin:0;font-size:15px;color:var(--soft)">Où vous épanouir au travail, et comment y arriver.</p>
       <ul><li>Votre profil au travail : motivation, style, communication</li><li>Vos 10 métiers les plus alignés</li><li>3 métiers envisagés, commentés</li><li>Votre métier actuel : ce qu'il nourrit, ce qui use, quoi demander</li><li>Plan à 1, 3 et 6 mois</li><li>4 questions de coaching</li></ul>
-      <button class="btn" type="button" data-pick="pro">Demander mon portrait pro</button></article>
+      <button class="btn" type="button" data-pick="pro">Demander mon portrait professionnel</button></article>
+    <article class="offer"><h3>Portrait intérieur</h3><p class="price">Offert<small>pendant la bêta</small></p><p style="margin:0;font-size:15px;color:var(--soft)">L'essentiel de qui vous êtes : votre façon de penser, d'aimer, d'agir et d'évoluer.</p>
+      <ul><li>« À retenir » : forces, défis, clé</li><li>Vos 4 dimensions, avec des exemples concrets</li><li>Vos tiraillements et leurs clés d'équilibre</li><li>Pistes d'évolution et pratiques</li><li>Vos 3 métiers les plus alignés</li><li>PDF par email</li></ul>
+      <button class="btn ghost" type="button" data-pick="profil">Demander mon portrait intérieur</button></article>
   </div>
 </section>
 
@@ -175,8 +175,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     <form id="orderForm" novalidate>
       <p class="step"><i>1</i>Choisissez votre portrait</p>
       <div class="pick" role="radiogroup" aria-label="Type de portrait">
-        <label><input type="radio" name="type" value="profil" checked><span class="card"><b>Mon portrait</b><em>Qui je suis : ma façon de penser, ce qui me motive, comment j'agis et vers quoi j'évolue.</em><small>Seule la date de naissance est nécessaire</small></span></label>
-        <label><input type="radio" name="type" value="pro"><span class="card"><b>Mon portrait pro</b><em>Moi au travail : mes métiers les plus alignés, mon poste actuel analysé et un plan d'action.</em><small>Quelques questions sur votre travail à l'étape 3</small></span></label>
+        <label><input type="radio" name="type" value="pro" checked><span class="card"><b>Portrait professionnel</b><em>Moi au travail : mes métiers les plus alignés, mon poste actuel analysé et un plan d'action.</em><small>Quelques questions sur votre travail à l'étape 3</small></span></label>
+        <label><input type="radio" name="type" value="profil"><span class="card"><b>Portrait intérieur</b><em>L'essentiel de qui je suis : ma façon de penser, ce qui me motive, comment j'agis et vers quoi j'évolue.</em><small>Seule la date de naissance est nécessaire</small></span></label>
       </div>
       <p class="hint">Les deux portraits sont complémentaires : vous pouvez demander l'un puis l'autre avec le même code.</p>
 
@@ -192,7 +192,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
       <div id="proBox" hidden>
         <p class="step"><i>3</i>Votre travail</p>
-        <p class="hint" style="margin:8px 0 12px">Tout est facultatif, mais plus vous êtes précis, plus le portrait pro parlera de votre réalité. N'indiquez ni nom de famille, ni nom d'employeur, ni information de santé.</p>
+        <p class="hint" style="margin:8px 0 12px">Tout est facultatif, mais plus vous êtes précis, plus le portrait professionnel parlera de votre réalité. N'indiquez ni nom de famille, ni nom d'employeur, ni information de santé.</p>
         <fieldset>
           <legend>Où en êtes-vous ?</legend>
           <label for="sit">Votre situation<select id="sit"><option value="">Non précisée</option><option>En poste</option><option>En réflexion ou en reconversion</option><option>En recherche d'emploi</option><option>Indépendant ou en création d'activité</option><option>Étudiant ou en orientation</option></select></label>
@@ -237,8 +237,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 
 <section class="wrap band" id="contenu">
-  <h2>À quoi ressemble un portrait pro</h2>
-  <p class="lead" style="margin:0">Quatre extraits du portrait pro de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et vos scores seront différents.</p>
+  <h2>À quoi ressemble un portrait professionnel</h2>
+  <p class="lead" style="margin:0">Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et vos scores seront différents.</p>
   <div class="ex">
     <div class="exc alt"><h3>À retenir<span class="exb">Exemple</span></h3><div class="three" style="font-size:15px"><div><p class="note" style="font-weight:500">Forces</p>Écoute fine<br>Recul<br>Sens du service</div><div><p class="note" style="font-weight:500">Défis</p>Douter longtemps<br>S'oublier<br>Se replier</div><div><p class="note" style="font-weight:500">Clé principale</p><span style="font:italic 400 20px/1.35 'Cormorant Garamond',serif">Un temps seul chaque jour pour retrouver votre calme.</span></div></div></div>
     <div class="exc"><h3>Un métier envisagé par Camille<span class="exb">Exemple</span></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="flex:none;width:92px;height:92px;border-radius:50%;border:10px solid var(--ok);display:grid;place-items:center;font:600 26px 'Cormorant Garamond',serif">74 %</span><div style="flex:1 1 200px;font-size:14.5px;display:grid;gap:6px"><strong style="font-size:17px">Infirmier, infirmière</strong><span>Motivation 80 · Action 80 · Pensée 50 · Direction 80</span><span class="chip" style="background:var(--ok);justify-self:start">Aligné âme + expression</span></div></div></div>
@@ -362,18 +362,18 @@ $("tryForm").addEventListener("submit",e=>{e.preventDefault();const p=preview($(
 const opts=`<option value="">Aucun</option>`+Object.entries(MET).map(([g,o])=>`<optgroup label="${esc(g)}">${Object.keys(o).map(n=>`<option>${esc(n)}</option>`).join("")}</optgroup>`).join("");
 for(const id of ["m1","m2","m3"])$(id).innerHTML=opts;
 const typeV=()=>document.querySelector("input[name=type]:checked").value;
-const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()==="pro"?"Recevoir mon portrait pro par email":"Recevoir mon portrait par email"};
+const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
 
 const openConf=()=>{const d=$("confDetails");if(d)d.open=true};
 document.querySelectorAll('a[href="#confidentialite"]').forEach(a=>a.addEventListener("click",openConf));
 if(location.hash==="#confidentialite")openConf();
 const LABS={"Étudiant ou en orientation":["Vos études ou votre domaine","Ce que vous étudiez, vos stages, vos activités"],"En recherche d'emploi":["Votre dernier métier ou fonction","Les tâches de votre dernier poste"],"En réflexion ou en reconversion":["Votre métier actuel ou le dernier","Vos tâches principales"]};
 $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier ou fonction actuelle","Vos tâches principales"];$("jobLab").textContent=l[0];$("tachesLab").textContent=l[1]});
-{const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="pro")document.querySelector("input[name=type][value=pro]").checked=true}
+{const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="profil")document.querySelector("input[name=type][value=profil]").checked=true}
 
 for(const r of document.querySelectorAll("input[name=type]"))r.addEventListener("change",sync);sync();
 for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("click",()=>{document.querySelector(`input[name=type][value=${b.dataset.pick}]`).checked=true;sync();$("commande").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("code").focus({preventScroll:true}),400)});
-const upsell=code=>`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait pro applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait pro</a></div></div>`;
+const upsell=(code,pro)=>pro?`<div class="upsell"><strong style="color:var(--head)">Et pour aller plus profond ?</strong> Le portrait intérieur éclaire l’essentiel de qui vous êtes, au-delà du travail : votre façon de penser, d’aimer, d’agir et d’évoluer.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=profil#commande">Demander aussi mon portrait intérieur</a></div></div>`:`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait professionnel applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait professionnel</a></div></div>`;
 let busy=false;
 $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("msg");m.className="msg err";
   const p=parseDate($("date").value),email=$("email").value.trim();
@@ -387,7 +387,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
-    if(r.ok&&j.ok){$("contenu").hidden=true;document.querySelectorAll('a[href="#contenu"]').forEach(a=>a.hidden=true);$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait pro":"portrait"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${pro?"":upsell(body.code)}`;return}
+    if(r.ok&&j.ok){$("contenu").hidden=true;document.querySelectorAll('a[href="#contenu"]').forEach(a=>a.hidden=true);$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait professionnel":"portrait intérieur"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${upsell(body.code,pro)}`;return}
     m.className="msg err";m.textContent=j.error||"La demande n'a pas abouti. Réessayez dans un moment."}
   catch(err){m.className="msg err";m.textContent="Le service est momentanément injoignable. Réessayez dans un moment."}
   busy=false;$("send").disabled=false});
