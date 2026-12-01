@@ -131,6 +131,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .pvb.me{background:#D4E8D6;color:#24452A}
+#metBox.hl{border-color:var(--cta);box-shadow:0 0 0 3px rgba(212,137,42,.18)}
 .upsell{margin-top:14px;background:var(--alt);border-radius:14px;padding:16px 18px}
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
@@ -215,20 +216,22 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           </div>
         </fieldset>
         <fieldset style="margin-top:14px">
+          <legend>Votre question</legend>
+          <label for="but">Ce que vous attendez de ce portrait<select id="but"><option value="">Non précisé</option><option>Mieux vivre mon poste actuel</option><option>Évoluer dans mon métier</option><option>Changer de métier</option><option>Créer ou développer mon activité</option><option>Choisir des études ou une orientation</option></select></label>
+          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="Ex. : j'hésite entre me spécialiser et changer de voie…"></textarea></label>
+        </fieldset>
+        <fieldset style="margin-top:14px" id="metBox">
+          <legend>Avez-vous des métiers en tête ?</legend>
+          <p class="hint" style="margin:0 0 10px">Choisissez-en jusqu'à 3 : chacun recevra une <strong>fiche détaillée</strong> (score sur 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
+          <div class="three"><select id="m1" aria-label="Métier envisagé 1"></select><select id="m2" aria-label="Métier envisagé 2"></select><select id="m3" aria-label="Métier envisagé 3"></select></div>
+          <p class="hint" style="margin:10px 0 0">Pas d'idée précise ? Laissez vide : le portrait vous proposera vos 10 métiers les plus alignés.</p>
+        </fieldset>
+        <fieldset style="margin-top:14px">
           <legend>Votre quotidien</legend>
           <label for="taches"><span id="tachesLab">Vos tâches principales</span><textarea id="taches" rows="2" maxlength="250" placeholder="Ex. : clôtures mensuelles, échanges avec les clients, encodage…"></textarea></label>
           <div class="two">
             <label for="plait">Ce qui vous plaît<textarea id="plait" rows="2" maxlength="200" placeholder="Ex. : la rigueur, l'entraide dans l'équipe…"></textarea></label>
             <label for="pese">Ce qui vous pèse<textarea id="pese" rows="2" maxlength="200" placeholder="Ex. : la pression des échéances…"></textarea></label>
-          </div>
-        </fieldset>
-        <fieldset style="margin-top:14px">
-          <legend>Votre question</legend>
-          <label for="but">Ce que vous attendez de ce portrait<select id="but"><option value="">Non précisé</option><option>Mieux vivre mon poste actuel</option><option>Évoluer dans mon métier</option><option>Changer de métier</option><option>Créer ou développer mon activité</option><option>Choisir des études ou une orientation</option></select></label>
-          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="Ex. : j'hésite entre me spécialiser et changer de voie…"></textarea></label>
-          <div>
-            <p style="margin:0 0 6px;font-size:15px;color:var(--head)">Jusqu'à 3 métiers que vous envisagez, pour un score détaillé</p>
-            <div class="three"><select id="m1" aria-label="Métier envisagé 1"></select><select id="m2" aria-label="Métier envisagé 2"></select><select id="m3" aria-label="Métier envisagé 3"></select></div>
           </div>
         </fieldset>
       </div>
@@ -372,7 +375,7 @@ preview("25/02/1980");$("pvLab").textContent="Exemple fictif : personne née le 
 $("tryForm").addEventListener("submit",e=>{e.preventDefault();const p=preview($("tryDate").value);
   $("tryMsg").textContent=p?"Calcul immédiat dans votre navigateur : rien n'est envoyé.":"Date attendue au format JJ/MM/AAAA, par exemple 25/02/1980.";
   if(p){$("date").value=p.txt}});
-const opts=`<option value="">Aucun</option>`+Object.entries(MET).map(([g,o])=>`<optgroup label="${esc(g)}">${Object.keys(o).map(n=>`<option>${esc(n)}</option>`).join("")}</optgroup>`).join("");
+const opts=`<option value="">Choisir un métier…</option>`+Object.entries(MET).map(([g,o])=>`<optgroup label="${esc(g)}">${Object.keys(o).map(n=>`<option>${esc(n)}</option>`).join("")}</optgroup>`).join("");
 for(const id of ["m1","m2","m3"])$(id).innerHTML=opts;
 const typeV=()=>document.querySelector("input[name=type]:checked").value;
 const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
@@ -380,6 +383,8 @@ const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()
 const openConf=()=>{const d=$("confDetails");if(d)d.open=true};
 document.querySelectorAll('a[href="#confidentialite"]').forEach(a=>a.addEventListener("click",openConf));
 if(location.hash==="#confidentialite")openConf();
+const syncMet=()=>{const v=$("but").value,on=v==="Changer de métier"||v==="Choisir des études ou une orientation";$("metBox").classList.toggle("hl",on);$("metNudge").hidden=!on};
+$("but").addEventListener("change",syncMet);
 const LABS={"Étudiant ou en orientation":["Vos études ou votre domaine","Ce que vous étudiez, vos stages, vos activités"],"En recherche d'emploi":["Votre dernier métier ou fonction","Les tâches de votre dernier poste"],"En réflexion ou en reconversion":["Votre métier actuel ou le dernier","Vos tâches principales"]};
 $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier ou fonction actuelle","Vos tâches principales"];$("jobLab").textContent=l[0];$("tachesLab").textContent=l[1]});
 {const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="profil")document.querySelector("input[name=type][value=profil]").checked=true}

@@ -132,6 +132,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .pvb.me{background:#D4E8D6;color:#24452A}
+#metBox.hl{border-color:var(--cta);box-shadow:0 0 0 3px rgba(212,137,42,.18)}
 .upsell{margin-top:14px;background:var(--alt);border-radius:14px;padding:16px 18px}
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
@@ -186,6 +187,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
     <div class="q" id="qMet"><p>Les métiers proposés vous paraissent-ils pertinents ?</p><div class="scale" data-n="metiers" data-min="1" data-max="5"></div><div class="ends"><span>Pas du tout</span><span>Tout à fait</span></div></div>
 
+    <div class="q" id="qMetVu"><p>Aviez-vous vu la possibilité d'indiquer des métiers envisagés ?</p><div class="scale" data-n="metiers_vus" data-opts="Oui, je l'ai utilisée|Oui, mais je n'en avais pas en tête|Non, je ne l'ai pas vue"></div></div>
+
     <div class="q"><p>Le PDF était-il agréable à lire ?</p><div class="scale" data-n="lecture" data-min="1" data-max="5"></div><div class="ends"><span>Pas du tout</span><span>Très agréable</span></div></div>
     <div class="q"><p>Vous l'avez lu surtout sur</p><div class="scale" data-n="appareil" data-opts="Ordinateur|Téléphone|Tablette|Plusieurs"></div></div>
 
@@ -221,7 +224,7 @@ document.querySelectorAll(".scale").forEach(el => {
 const qs = new URLSearchParams(location.search);
 if (qs.get("c")) $("code").value = qs.get("c").toUpperCase();
 if (qs.get("t") === "profil") document.querySelector('input[name=type][value=profil]').checked = true;
-const syncType = () => $("qMet").classList.toggle("hide", document.querySelector("input[name=type]:checked").value !== "pro");
+const syncType = () => { const np = document.querySelector("input[name=type]:checked").value !== "pro"; $("qMet").classList.toggle("hide", np); $("qMetVu").classList.toggle("hide", np); };
 document.querySelectorAll("input[name=type]").forEach(r => r.addEventListener("change", syncType)); syncType();
 $("temoignage").addEventListener("change", () => $("lPrenom").classList.toggle("hide", !$("temoignage").checked));
 const pick = n => { const r = document.querySelector(`input[name=${n}]:checked`); return r ? r.value : ""; };
@@ -232,7 +235,7 @@ $("f").addEventListener("submit", async e => {
   if (!pick("justesse")) { msg.textContent = "Indiquez au moins dans quelle mesure le portrait vous ressemble."; msg.classList.add("err"); return; }
   const type = pick("type");
   const body = { code, type, justesse: pick("justesse"), dim_plus: $("dim_plus").value, dim_moins: $("dim_moins").value,
-    clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "",
+    clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "", metiers_vus: type === "pro" ? pick("metiers_vus") : "",
     lecture: pick("lecture"), appareil: pick("appareil"), reco: pick("reco"), prix: $("prix").value,
     touche: $("touche").value, faux: $("faux").value, manque: $("manque").value,
     temoignage: $("temoignage").checked, prenom: $("temoignage").checked ? $("prenom").value : "", site: $("site").value };
