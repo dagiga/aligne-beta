@@ -147,6 +147,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvdom{margin-top:10px}.pvdom .row{margin-top:2px}.pvdom small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
 .pvjob input{min-height:44px;font-size:15px}.pvax{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax b{display:block;font-size:15px;color:var(--ink)}
 @media(max-width:640px){.pvax{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}
+.pvax div{border-radius:0 0 8px 8px}
 
 .av{max-width:760px;margin:0 auto;padding:40px 24px 0}
 .av form{background:var(--paper);border:1px solid var(--hair);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:18px;margin-top:22px}
@@ -199,6 +201,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
     <div class="q" id="qMetVu"><p>Aviez-vous vu la possibilité d'indiquer des métiers envisagés ?</p><div class="scale" data-n="metiers_vus" data-opts="Oui, je l'ai utilisée|Oui, mais je n'en avais pas en tête|Non, je ne l'ai pas vue"></div></div>
 
+    <div class="q"><p>Aviez-vous essayé l'aperçu gratuit de la page de commande ? Vous a-t-il donné envie d'aller plus loin ?</p><div class="scale" data-n="apercu" data-opts="Oui, il m'a donné envie du portrait|Il m'a presque suffi|Je ne l'ai pas essayé"></div></div>
+
     <div class="q"><p>Le PDF était-il agréable à lire ?</p><div class="scale" data-n="lecture" data-min="1" data-max="5"></div><div class="ends"><span>Pas du tout</span><span>Très agréable</span></div></div>
     <div class="q"><p>Vous l'avez lu surtout sur</p><div class="scale" data-n="appareil" data-opts="Ordinateur|Téléphone|Tablette|Plusieurs"></div></div>
 
@@ -245,7 +249,7 @@ $("f").addEventListener("submit", async e => {
   if (!pick("justesse")) { msg.textContent = "Indiquez au moins dans quelle mesure le portrait vous ressemble."; msg.classList.add("err"); return; }
   const type = pick("type");
   const body = { code, type, justesse: pick("justesse"), dim_plus: $("dim_plus").value, dim_moins: $("dim_moins").value,
-    clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "", metiers_vus: type === "pro" ? pick("metiers_vus") : "",
+    clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "", metiers_vus: type === "pro" ? pick("metiers_vus") : "", apercu: pick("apercu"),
     lecture: pick("lecture"), appareil: pick("appareil"), reco: pick("reco"), prix: $("prix").value,
     touche: $("touche").value, faux: $("faux").value, manque: $("manque").value,
     temoignage: $("temoignage").checked, prenom: $("temoignage").checked ? $("prenom").value : "", site: $("site").value };
