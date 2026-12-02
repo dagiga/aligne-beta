@@ -375,7 +375,7 @@ function preview(txt){const p=parseDate(txt);if(!p)return false;const N=compute(
   $("pvLab").textContent="Votre aperçu : "+p.txt;$("pvBadge").textContent="Votre aperçu";$("pvBadge").classList.add("me");$("pvTopH").textContent="Vos 3 métiers les plus alignés";
   $("pvTri").innerHTML=yantraInner(520,300);
   $("pvNums").innerHTML=DIMS.map(([k,l])=>`<div class="num" style="--dc:${DHEX[k]}">${l}<b>${N[k]}</b>${esc(REF[B[k]].t)}</div>`).join("");
-  const rank=Object.values(VEC).map(e=>scoreRow(e.nom,e.v,N)).sort((a,b)=>b.score-a.score||b.ax.ame-a.ax.ame||b.ax.expression-a.ax.expression).slice(0,3);
+  const rank=(()=>{const all=Object.values(VEC).map(e=>({...scoreRow(e.nom,e.v,N),dom:DOM[norm(e.nom)]})).sort((a,b)=>b.score-a.score||b.ax.ame-a.ax.ame||b.ax.expression-a.ax.expression||a.nom.localeCompare(b.nom,"fr")),out=[],n={};for(const r of all){if((n[r.dom]||0)>=2)continue;n[r.dom]=(n[r.dom]||0)+1;out.push(r);if(out.length>=3)break}return out})();
   $("pvTop").innerHTML=rank.map(r=>`<div class="row"><span>${esc(r.nom)}</span><span class="bar"><i style="width:${r.score}%"></i></span><strong>${r.score} %</strong></div>`).join("");
   return p}
 preview("25/02/1980");$("pvLab").textContent="Exemple fictif : personne née le 25/02/1980";$("pvBadge").textContent="Exemple";$("pvBadge").classList.remove("me");$("pvTopH").textContent="Ses 3 métiers les plus alignés (exemple)";
