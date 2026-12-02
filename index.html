@@ -136,6 +136,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.mchips:empty{display:none}
+.mchip{display:inline-flex;align-items:center;gap:6px;background:var(--alt);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px}
+.mchip button{border:0;background:transparent;color:var(--head);font-size:18px;line-height:1;cursor:pointer;padding:0 4px;min-height:0;width:auto}
+.mpw{position:relative}.msug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(28,20,16,.12);max-height:320px;overflow:auto;padding:4px}
+.msug div{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}.msug div small{display:block;color:var(--mute);font-size:12px}.msug div.on,.msug div:hover{background:var(--alt)}
+.mdom{margin-top:10px}.mdom summary{cursor:pointer;font-size:14px;color:var(--accT)}.mpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mpills:empty{display:none}
+.mpills button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}.mpills button.on{background:var(--head);color:#FFFDF8;border-color:var(--head)}
 </style>
 </head>
 <body>
@@ -222,8 +229,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         </fieldset>
         <fieldset style="margin-top:14px" id="metBox">
           <legend>Avez-vous des métiers en tête ?</legend>
-          <p class="hint" style="margin:0 0 10px">Écrivez-en jusqu'à 3, librement ou en choisissant dans les suggestions : chacun recevra une <strong>fiche détaillée</strong> (score sur 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
-          <div class="three"><input type="text" id="m1" list="metList" maxlength="60" autocomplete="off" aria-label="Métier envisagé 1" placeholder="Ex. : vétérinaire"><input type="text" id="m2" list="metList" maxlength="60" autocomplete="off" aria-label="Métier envisagé 2" placeholder="Ex. : chef de projet"><input type="text" id="m3" list="metList" maxlength="60" autocomplete="off" aria-label="Métier envisagé 3" placeholder="Ex. : sophrologue"></div><datalist id="metList"></datalist>
+          <p class="hint" style="margin:0 0 10px">Choisissez-en jusqu'à 3, en tapant quelques lettres ou en parcourant les domaines : chacun recevra une <strong>fiche détaillée</strong> (score sur 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
+          <div id="metPick">
+            <div id="metChips" class="mchips"></div>
+            <div class="mpw"><input type="text" id="metQ" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="metSug" aria-label="Rechercher un métier envisagé" placeholder="Tapez un métier, par ex. vétérinaire"><div id="metSug" class="msug" role="listbox" hidden></div></div>
+            <details class="mdom"><summary>Ou parcourir par domaine</summary><div id="domPills" class="mpills"></div><div id="domJobs" class="mpills"></div></details>
+            <p id="metMsg" class="hint" style="margin-top:6px"></p>
+          </div>
           <p class="hint" style="margin:10px 0 0">Pas d'idée précise ? Laissez vide : le portrait vous proposera vos 10 métiers les plus alignés.</p>
         </fieldset>
         <fieldset style="margin-top:14px">
@@ -382,7 +394,35 @@ preview("25/02/1980");$("pvLab").textContent="Exemple fictif : personne née le 
 $("tryForm").addEventListener("submit",e=>{e.preventDefault();const p=preview($("tryDate").value);
   $("tryMsg").textContent=p?"Calcul immédiat dans votre navigateur : rien n'est envoyé.":"Date attendue au format JJ/MM/AAAA, par exemple 25/02/1980.";
   if(p){$("date").value=p.txt}});
-$("metList").innerHTML=Object.values(MET).flatMap(o=>Object.keys(o)).sort((a,b)=>a.localeCompare(b,"fr")).map(n=>`<option value="${esc(n)}"></option>`).join("");
+const MLIST=Object.entries(MET).flatMap(([g,o])=>Object.keys(o).map(n=>({n,g,k:norm(n)})));let msel=[],mHi=-1,mItems=[];
+const mMsg=t=>{$("metMsg").textContent=t||""};
+function mDraw(){$("metChips").innerHTML=msel.map((n,i)=>`<span class="mchip">${esc(n)}<button type="button" data-i="${i}" aria-label="Retirer ${esc(n)}">×</button></span>`).join("");
+  $("metQ").disabled=msel.length>=3;$("metQ").placeholder=msel.length>=3?"3 métiers choisis (retirez-en un pour changer)":msel.length?"Un autre métier ? (facultatif)":"Tapez un métier, par ex. vétérinaire";
+  document.querySelectorAll("#domJobs button").forEach(b=>b.classList.toggle("on",msel.includes(b.dataset.n)))}
+function mAdd(n){n=String(n||"").trim().slice(0,60);if(!n)return;if(msel.some(x=>norm(x)===norm(n))){mMsg("Ce métier est déjà dans votre liste.");return}
+  if(msel.length>=3){mMsg("3 métiers au maximum : retirez-en un pour en ajouter un autre.");return}
+  const hit=MLIST.find(x=>x.k===norm(n));msel.push(hit?hit.n:n.charAt(0).toUpperCase()+n.slice(1));mMsg(hit?"":"« "+n+" » n'est pas dans notre liste : il sera analysé quand même.");$("metQ").value="";mClose();mDraw()}
+function mClose(){$("metSug").hidden=true;$("metQ").setAttribute("aria-expanded","false");mHi=-1}
+function mSuggest(){const q=norm($("metQ").value.trim());if(q.length<2){mClose();return}
+  const w=q.split(/\s+/),sc=x=>{const ws=x.k.split(/[\s,'’/()-]+/);if(!w.every(t=>x.k.includes(t)))return -1;return (x.k.startsWith(q)?3:0)+(w.every(t=>ws.some(v=>v.startsWith(t)))?2:0)};
+  mItems=MLIST.map(x=>({...x,s:sc(x)})).filter(x=>x.s>=0&&!msel.includes(x.n)).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,"fr")).slice(0,8);
+  const exact=mItems.some(x=>x.k===q),raw=$("metQ").value.trim();
+  const rows=mItems.map(x=>`<div role="option" data-n="${esc(x.n)}">${esc(x.n)}<small>${esc(x.g)}</small></div>`);
+  if(!exact)rows.push(`<div role="option" data-n="${esc(raw)}">Ajouter « ${esc(raw)} »<small>Métier hors liste : il sera analysé quand même</small></div>`);
+  $("metSug").innerHTML=rows.join("");$("metSug").hidden=false;$("metQ").setAttribute("aria-expanded","true");mHi=-1}
+function mMove(d){const el=[...$("metSug").children];if(!el.length)return;mHi=(mHi+d+el.length)%el.length;el.forEach((e,i)=>e.classList.toggle("on",i===mHi));el[mHi].scrollIntoView({block:"nearest"})}
+$("metQ").addEventListener("input",()=>{mMsg("");mSuggest()});
+$("metQ").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();if($("metSug").hidden)mSuggest();mMove(1)}else if(e.key==="ArrowUp"){e.preventDefault();mMove(-1)}
+  else if(e.key==="Enter"){e.preventDefault();const el=[...$("metSug").children];if(mHi>=0&&el[mHi])mAdd(el[mHi].dataset.n);else if(el.length&&mItems.length&&mItems[0].k===norm($("metQ").value.trim()))mAdd(mItems[0].n);else mAdd($("metQ").value)}
+  else if(e.key==="Escape")mClose()});
+$("metQ").addEventListener("blur",()=>setTimeout(mClose,150));
+$("metSug").addEventListener("mousedown",e=>{const d=e.target.closest("[data-n]");if(d){e.preventDefault();mAdd(d.dataset.n)}});
+$("metChips").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){msel.splice(+b.dataset.i,1);mMsg("");mDraw()}});
+$("domPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+$("domPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const on=!b.classList.contains("on");document.querySelectorAll("#domPills button").forEach(x=>x.classList.remove("on"));
+  if(!on){$("domJobs").innerHTML="";return}b.classList.add("on");$("domJobs").innerHTML=Object.keys(MET[b.dataset.g]).map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");mDraw()});
+$("domJobs").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;const i=msel.indexOf(b.dataset.n);if(i>=0){msel.splice(i,1);mMsg("");mDraw()}else mAdd(b.dataset.n)});
+mDraw();
 const typeV=()=>document.querySelector("input[name=type]:checked").value;
 const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
 
@@ -407,7 +447,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?["m1","m2","m3"].map(id=>$(id).value.trim()).filter(Boolean):[]};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[]};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
