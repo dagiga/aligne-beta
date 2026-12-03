@@ -177,7 +177,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <main class="av">
   <p class="eyebrow">Réservé aux bêta-testeurs</p>
   <h1>Offrir un portrait à un proche</h1>
-  <p class="lead">La personne reçoit par email une carte à votre nom, avec son propre code : elle pourra demander son <strong>portrait professionnel</strong> et son <strong>portrait intérieur</strong>. Ce cadeau ne prend rien sur votre crédit. Vous pouvez offrir jusqu'à 3 portraits pendant la bêta.</p>
+  <p class="lead">La personne reçoit par email une carte à votre nom, avec son propre code : elle pourra demander son <strong>portrait professionnel</strong> et son <strong>portrait intérieur</strong>. Ce cadeau ne prend rien sur votre crédit. Pendant la bêta, chaque code peut offrir jusqu'à 3 cadeaux.</p>
 
   <form id="f" novalidate>
     <div class="two">
@@ -186,8 +186,9 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     </div>
     <div class="two">
       <label for="pour">Prénom de la personne<input id="pour" required maxlength="40" placeholder="Julien"></label>
-      <label for="email">Son adresse email<input id="email" type="email" required maxlength="120" placeholder="julien@exemple.be"></label>
+      <label for="nom">Son nom de famille<input id="nom" required maxlength="60" placeholder="Dupont"></label>
     </div>
+    <label for="email">Son adresse email<input id="email" type="email" required maxlength="120" placeholder="julien@exemple.be"></label>
     <label for="mot">Un petit mot pour accompagner le cadeau <small>(facultatif)</small><textarea id="mot" rows="3" maxlength="300" placeholder="Pour t'aider dans ta réflexion sur ton nouveau projet…"></textarea></label>
     <label class="chk"><input type="checkbox" id="accord"><span>La personne est d'accord pour recevoir cet email. Il lui sera envoyé une seule fois, et son adresse ne servira qu'à ce cadeau et à ses portraits.</span></label>
     <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
@@ -210,9 +211,11 @@ $("f").addEventListener("submit", async e => {
   const code = $("code").value.trim().toUpperCase(), pour = $("pour").value.trim(), email = $("email").value.trim();
   if (!code) return err("Indiquez votre code bêta.", $("code"));
   if (!pour) return err("Indiquez le prénom de la personne.", $("pour"));
+  const nom = $("nom").value.trim();
+  if (!nom) return err("Indiquez le nom de famille de la personne.", $("nom"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("Indiquez une adresse email valide pour la personne.", $("email"));
   if (!$("accord").checked) return err("Cochez la case qui confirme que la personne est d'accord pour recevoir l'email.");
-  const body = { code, de: $("de").value.trim(), pour, email, mot: $("mot").value.trim(), accord: true, site: $("site").value };
+  const body = { code, de: $("de").value.trim(), pour, nom, email, mot: $("mot").value.trim(), accord: true, site: $("site").value };
   $("go").disabled = true; msg.textContent = "Envoi du cadeau…";
   try {
     const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
