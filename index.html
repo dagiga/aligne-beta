@@ -149,6 +149,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 @media(max-width:640px){.pvax{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ch{font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap;font-weight:500}.ch.v{background:#E3EEDF;color:#2F5233}.ch.o{background:#F6E6D3;color:#7A4A1E}.ch.r{background:#F4DDD8;color:#7A2A1C}
 .axs{display:inline-flex;gap:4px;flex-wrap:wrap}.dots{color:#C17F4A;letter-spacing:3px;font-size:16px}.dots s{color:#E2D5C3;text-decoration:none}
+.pvd2{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvd2h{display:flex;align-items:center;gap:0;flex-wrap:wrap}.pvd2h b{font-weight:500;flex:1;min-width:140px}
+.pvjs{display:flex;flex-wrap:wrap;gap:6px;margin-left:34px}.pvjs span{font-size:13px;background:var(--paper);border:1px solid var(--hair);border-radius:999px;padding:3px 10px 3px 4px;color:var(--soft)}.pvjs em{font-style:normal;display:inline-block;min-width:24px;margin-right:6px;padding:1px 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:11.5px;text-align:center}
 .pvrk{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:12px;margin-right:8px}
 .pvax2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax2 div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax2 .ch{display:inline-block;margin-top:3px}
 @media(max-width:640px){.pvax2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -419,8 +421,12 @@ function preview(txt){const p=parseDate(txt);if(!p)return false;const N=compute(
   $("pvTri").innerHTML=yantraInner(520,300);
   $("pvNums").innerHTML=DIMS.map(([k,l])=>`<div class="num" style="--dc:${DHEX[k]}">${l}<b>${N[k]}</b>${esc(REF[B[k]].t)}</div>`).join("");
   const doms=Object.entries(MET).map(([g,o])=>{const js=Object.entries(o).map(([n,v])=>scoreRow(n,v,N)).sort((a,b)=>b.score-a.score||a.nom.localeCompare(b.nom,"fr")).slice(0,3);return {g,js,score:Math.round(js.reduce((a,r)=>a+r.score,0)/js.length)}}).sort((a,b)=>b.score-a.score||a.g.localeCompare(b.g,"fr")).slice(0,3);
-  $("pvTop").innerHTML=doms.map((d,i)=>`<div class="pvdom"><div class="row"><span style="flex:1"><span class="pvrk">${i+1}</span><b style="font-weight:500">${esc(d.g)}</b></span></div><small>Par exemple : ${d.js.map(r=>esc(r.nom)).join(" · ")}</small></div>`).join("");
   pvAll=Object.values(MET).flatMap(o=>Object.entries(o).map(([n,v])=>scoreRow(n,v,N)));
+  const rgOf=r=>pvAll.filter(x=>CMP(x,r)<0).length+1,tot=pvAll.length;
+  $("pvTop").innerHTML=doms.map((d,i)=>{const m={};AX.forEach(([k])=>m[k]=Math.round(d.js.reduce((a,r)=>a+r.ax[k],0)/d.js.length));const best=rgOf(d.js[0]),[n]=BANDE(best,tot);
+    return `<div class="pvd2"><div class="pvd2h"><span class="pvrk">${i+1}</span><b>${esc(d.g)}</b>${dotsH(n)}</div>
+    <div class="axs" style="margin:6px 0 8px 34px">${AX.map(([k,l])=>`<span class="ch ${AXN(m[k])[0]}">${l}</span>`).join("")}</div>
+    <div class="pvjs">${d.js.map(r=>`<span><em>${ORD(rgOf(r))}</em>${esc(r.nom)}</span>`).join("")}</div></div>`}).join("")+`<p class="note" style="margin:8px 0 0;font-size:12.5px"><span class="ch v">nourri</span> <span class="ch o">en partie</span> <span class="ch r">peu nourri</span> : ce que le domaine nourrit en vous. Rang parmi ${tot} métiers.</p>`;
   pvState=N;pvDate=p.txt;pvJobDraw();
   return p}
 preview("25/02/1980");pvDate=null;$("pvLab").textContent="Exemple fictif : personne née le 25/02/1980";$("pvBadge").textContent="Exemple";$("pvBadge").classList.remove("me");$("pvTopH").textContent="Ses 3 pistes de métiers (exemple)";
