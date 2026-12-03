@@ -201,7 +201,16 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
     <div class="q" id="qMet"><p>Les métiers proposés vous paraissent-ils pertinents ?</p><div class="scale" data-n="metiers" data-min="1" data-max="5"></div><div class="ends"><span>Pas du tout</span><span>Tout à fait</span></div></div>
 
+    <div class="two" id="qMetNoms">
+      <label for="met_plus">Parmi les métiers proposés, celui qui vous parle le plus <small>(facultatif)</small><input id="met_plus" maxlength="80"></label>
+      <label for="met_cote">Et celui qui vous semble le plus à côté <small>(facultatif)</small><input id="met_cote" maxlength="80"></label>
+    </div>
+
+    <div class="q" id="qSur"><p>Le métier sur mesure (le travail fait pour vous, décrit sans intitulé) vous a-t-il parlé ?</p><div class="scale" data-n="sur_mesure" data-opts="Oui, il décrit bien ce qui me convient|En partie|Non|Il n'était pas dans mon portrait"></div></div>
+
     <div class="q" id="qMetVu"><p>Aviez-vous vu la possibilité d'indiquer des métiers envisagés ?</p><div class="scale" data-n="metiers_vus" data-opts="Oui, je l'ai utilisée|Oui, mais je n'en avais pas en tête|Non, je ne l'ai pas vue"></div></div>
+
+    <div class="q"><p>À quoi vous a servi votre portrait ? <small>(plusieurs réponses possibles)</small></p><div class="scale" data-n="servi" data-multi="1" data-opts="Mettre des mots sur mes talents|Mieux me comprendre|Oser envisager un changement|Préparer une décision (études, poste, projet)|En parler avec un proche ou un coach|Par curiosité, sans usage précis"></div></div>
 
     <div class="q"><p>Aviez-vous essayé l'aperçu gratuit de la page de commande ? Vous a-t-il donné envie d'aller plus loin ?</p><div class="scale" data-n="apercu" data-opts="Oui, il m'a donné envie du portrait|Il m'a presque suffi|Je ne l'ai pas essayé"></div></div>
 
@@ -235,12 +244,12 @@ document.querySelectorAll(".scale").forEach(el => {
   const n = el.dataset.n, opts = el.dataset.opts ? el.dataset.opts.split("|") : null;
   const vals = opts || Array.from({ length: +el.dataset.max - +el.dataset.min + 1 }, (_, i) => String(+el.dataset.min + i));
   el.setAttribute("role", "radiogroup");
-  el.innerHTML = vals.map(v => `<label><input type="radio" name="${n}" value="${v}"><span>${v}</span></label>`).join("");
+  el.innerHTML = vals.map(v => `<label><input type="${el.dataset.multi ? "checkbox" : "radio"}" name="${n}" value="${v}"><span>${v}</span></label>`).join("");
 });
 const qs = new URLSearchParams(location.search);
 if (qs.get("c")) $("code").value = qs.get("c").toUpperCase();
 if (qs.get("t") === "profil") document.querySelector('input[name=type][value=profil]').checked = true;
-const syncType = () => { const np = document.querySelector("input[name=type]:checked").value !== "pro"; $("qMet").classList.toggle("hide", np); $("qMetVu").classList.toggle("hide", np); };
+const syncType = () => { const np = document.querySelector("input[name=type]:checked").value !== "pro"; ["qMet", "qMetVu", "qMetNoms", "qSur"].forEach(id => $(id).classList.toggle("hide", np)); };
 document.querySelectorAll("input[name=type]").forEach(r => r.addEventListener("change", syncType)); syncType();
 $("temoignage").addEventListener("change", () => $("lPrenom").classList.toggle("hide", !$("temoignage").checked));
 const pick = n => { const r = document.querySelector(`input[name=${n}]:checked`); return r ? r.value : ""; };
@@ -252,6 +261,8 @@ $("f").addEventListener("submit", async e => {
   const type = pick("type");
   const body = { code, type, justesse: pick("justesse"), dim_plus: $("dim_plus").value, dim_moins: $("dim_moins").value,
     clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "", metiers_vus: type === "pro" ? pick("metiers_vus") : "", apercu: pick("apercu"),
+    met_plus: type === "pro" ? $("met_plus").value : "", met_cote: type === "pro" ? $("met_cote").value : "", sur_mesure: type === "pro" ? pick("sur_mesure") : "",
+    servi: Array.from(document.querySelectorAll("input[name=servi]:checked")).map(x => x.value),
     lecture: pick("lecture"), appareil: pick("appareil"), reco: pick("reco"), prix: $("prix").value,
     touche: $("touche").value, faux: $("faux").value, manque: $("manque").value,
     temoignage: $("temoignage").checked, prenom: $("temoignage").checked ? $("prenom").value : "", site: $("site").value };
