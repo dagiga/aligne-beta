@@ -147,6 +147,11 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvdom{margin-top:10px}.pvdom .row{margin-top:2px}.pvdom small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
 .pvjob input{min-height:44px;font-size:15px}.pvax{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax b{display:block;font-size:15px;color:var(--ink)}
 @media(max-width:640px){.pvax{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch{font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap;font-weight:500}.ch.v{background:#E3EEDF;color:#2F5233}.ch.o{background:#F6E6D3;color:#7A4A1E}.ch.r{background:#F4DDD8;color:#7A2A1C}
+.axs{display:inline-flex;gap:4px;flex-wrap:wrap}.dots{color:#C17F4A;letter-spacing:3px;font-size:16px}.dots s{color:#E2D5C3;text-decoration:none}
+.pvrk{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:12px;margin-right:8px}
+.pvax2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax2 div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax2 .ch{display:inline-block;margin-top:3px}
+@media(max-width:640px){.pvax2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}
 .pvax div{border-radius:0 0 8px 8px}
 .extabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.extabs button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:8px 16px;font:500 15px "DM Sans",sans-serif;cursor:pointer}.extabs button[aria-selected=true]{background:var(--head);color:#FFFDF8;border-color:var(--head)}
@@ -238,7 +243,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         </fieldset>
         <fieldset style="margin-top:14px" id="metBox">
           <legend>Avez-vous des métiers en tête ?</legend>
-          <p class="hint" style="margin:0 0 10px">Choisissez-en jusqu'à 3, en tapant quelques lettres ou en parcourant les domaines : chacun recevra une <strong>fiche détaillée</strong> (score sur 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
+          <p class="hint" style="margin:0 0 10px">Choisissez-en jusqu'à 3, en tapant quelques lettres ou en parcourant les domaines : chacun recevra une <strong>fiche détaillée</strong> (rang parmi tous les métiers, 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
           <div id="metPick">
             <div id="metChips" class="mchips"></div>
             <div class="mpw"><input type="text" id="metQ" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="metSug" aria-label="Rechercher un métier envisagé" placeholder="Tapez un métier, par ex. vétérinaire"><div id="metSug" class="msug" role="listbox" hidden></div></div>
@@ -281,10 +286,10 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <section class="wrap band" id="contenu">
   <h2>À quoi ressemble votre portrait</h2>
   <div class="extabs" role="tablist" aria-label="Exemple de portrait"><button type="button" role="tab" data-ex="pro" aria-selected="true">Portrait professionnel</button><button type="button" role="tab" data-ex="profil" aria-selected="false">Portrait intérieur</button></div>
-  <p class="lead" style="margin:0" id="exLead">Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et vos scores seront différents.</p>
+  <p class="lead" style="margin:0" id="exLead">Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et leur rang seront différents.</p>
   <div class="ex" id="exPro">
     <div class="exc alt"><h3>À retenir<span class="exb">Exemple</span></h3><div class="three" style="font-size:15px"><div><p class="note" style="font-weight:500">Forces</p>Écoute fine<br>Recul<br>Sens du service</div><div><p class="note" style="font-weight:500">Défis</p>Douter longtemps<br>S'oublier<br>Se replier</div><div><p class="note" style="font-weight:500">Clé principale</p><span style="font:italic 400 20px/1.35 'Cormorant Garamond',serif">Un temps seul chaque jour pour retrouver votre calme.</span></div></div></div>
-    <div class="exc"><h3>Un métier envisagé par Camille<span class="exb">Exemple</span></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="flex:none;width:92px;height:92px;border-radius:50%;border:10px solid var(--ok);display:grid;place-items:center;font:600 26px 'Cormorant Garamond',serif">74 %</span><div style="flex:1 1 200px;font-size:14.5px;display:grid;gap:6px"><strong style="font-size:17px">Infirmier, infirmière</strong><span>Motivation 80 · Action 80 · Pensée 50 · Direction 80</span><span class="chip" style="background:var(--ok);justify-self:start">Aligné âme + expression</span></div></div></div>
+    <div class="exc"><h3>Un métier envisagé par Camille<span class="exb">Exemple</span></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 200px;font-size:14.5px;display:grid;gap:6px"><strong style="font-size:17px">Infirmier, infirmière</strong><span><span class="dots">●●●●<s>●</s></span> 39e sur 267 · Forte résonance pour son profil</span><span class="axs"><span class="ch v">Motivation</span><span class="ch v">Action</span><span class="ch r">Pensée</span><span class="ch v">Direction</span></span><span class="chip" style="background:var(--ok);justify-self:start">Aligné âme + expression</span></div></div></div>
     <div class="exc"><h3>Son travail actuel<span class="exb">Exemple</span></h3><div style="display:grid;gap:8px;font-size:15px"><div><span style="display:inline-block;width:100px">Esprit</span><span class="chip" style="background:var(--ok)">nourrie</span></div><div><span style="display:inline-block;width:100px">Âme</span><span class="chip" style="background:var(--accT)">partielle</span></div><div><span style="display:inline-block;width:100px">Expression</span><span class="chip" style="background:var(--low)">contrariée</span></div><p class="note" style="font-size:14.5px;color:var(--soft)">Avec ce que vous pouvez ajuster vous-même, et ce que vous pouvez demander à votre responsable.</p></div></div>
     <div class="exc"><h3>Son plan de développement<span class="exb">Exemple</span></h3><div class="three" style="font-size:14px"><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">Ce mois-ci</strong><br>Repérer les tâches qui vous fatiguent.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 3 mois</strong><br>Demander un entretien d'ajustement.</div><div style="background:var(--bg);border-radius:12px;padding:12px"><strong style="color:var(--head)">D'ici 6 mois</strong><br>Suivre une formation courte.</div></div></div>
   </div>
@@ -404,13 +409,18 @@ const scoreRow=(nom,v,N)=>{const ax={};for(const[k]of AX)ax[k]=v[base(N[k])-1]*1
 const DOM={};for(const g in MET)for(const n in MET[g])DOM[norm(n)]=g;
 
 const $=id=>document.getElementById(id);
-var pvState=null,pvJobSel=null,pvDate=null;
+var pvState=null,pvJobSel=null,pvDate=null,pvAll=[];
+const CMP=(a,b)=>b.score-a.score||b.ax.ame-a.ax.ame||b.ax.expression-a.ax.expression||b.ax.esprit-a.ax.esprit;
+const ORD=n=>n===1?"1er":n+"e",AXN=p=>p>=80?["v","nourri"]:p>=60?["o","en partie"]:["r","peu nourri"];
+const BANDE=(rang,total)=>{const q=rang/Math.max(1,total);return q<=.05?[5,"Parmi vos métiers les plus alignés"]:q<=.15?[4,"Forte résonance pour votre profil"]:q<=.40?[3,"Bonne résonance pour votre profil"]:q<=.70?[2,"Résonance modeste pour votre profil"]:[1,"Résonance faible pour votre profil"]};
+const dotsH=n=>`<span class="dots">${"●".repeat(n)}<s>${"●".repeat(5-n)}</s></span>`;
 function preview(txt){const p=parseDate(txt);if(!p)return false;const N=compute(p,true),{B}=cues(N);state={N,B};
   $("pvLab").textContent="Votre aperçu : "+p.txt;$("pvBadge").textContent="Votre aperçu";$("pvBadge").classList.add("me");$("pvTopH").textContent="Vos 3 pistes de métiers";
   $("pvTri").innerHTML=yantraInner(520,300);
   $("pvNums").innerHTML=DIMS.map(([k,l])=>`<div class="num" style="--dc:${DHEX[k]}">${l}<b>${N[k]}</b>${esc(REF[B[k]].t)}</div>`).join("");
   const doms=Object.entries(MET).map(([g,o])=>{const js=Object.entries(o).map(([n,v])=>scoreRow(n,v,N)).sort((a,b)=>b.score-a.score||a.nom.localeCompare(b.nom,"fr")).slice(0,3);return {g,js,score:Math.round(js.reduce((a,r)=>a+r.score,0)/js.length)}}).sort((a,b)=>b.score-a.score||a.g.localeCompare(b.g,"fr")).slice(0,3);
-  $("pvTop").innerHTML=doms.map(d=>`<div class="pvdom"><div class="row"><span><b style="font-weight:500">${esc(d.g)}</b></span><span class="bar"><i style="width:${d.score}%;background:${lvl(d.score)[1]}"></i></span><strong style="color:${lvl(d.score)[1]}">${d.score} %</strong></div><small>Par exemple : ${d.js.map(r=>esc(r.nom)).join(" · ")}</small></div>`).join("");
+  $("pvTop").innerHTML=doms.map((d,i)=>`<div class="pvdom"><div class="row"><span style="flex:1"><span class="pvrk">${i+1}</span><b style="font-weight:500">${esc(d.g)}</b></span></div><small>Par exemple : ${d.js.map(r=>esc(r.nom)).join(" · ")}</small></div>`).join("");
+  pvAll=Object.values(MET).flatMap(o=>Object.entries(o).map(([n,v])=>scoreRow(n,v,N)));
   pvState=N;pvDate=p.txt;pvJobDraw();
   return p}
 preview("25/02/1980");pvDate=null;$("pvLab").textContent="Exemple fictif : personne née le 25/02/1980";$("pvBadge").textContent="Exemple";$("pvBadge").classList.remove("me");$("pvTopH").textContent="Ses 3 pistes de métiers (exemple)";
@@ -422,10 +432,10 @@ const mMsg=t=>{$("metMsg").textContent=t||""};
 function jobFind(raw,excl){const q=norm(String(raw||"").trim());if(q.length<2)return [];const w=q.split(/\s+/);
   return MLIST.map(x=>{const ws=x.k.split(/[\s,'’/()-]+/);if(!w.every(t=>x.k.includes(t)))return null;return {...x,s:(x.k.startsWith(q)?3:0)+(w.every(t=>ws.some(v=>v.startsWith(t)))?2:0)}}).filter(x=>x&&!(excl||[]).includes(x.n)).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,"fr")).slice(0,8)}
 function pvJobDraw(){const el=$("pvJobRes");if(!el)return;if(!pvJobSel||!pvState){el.innerHTML="";return}
-  const v=VEC[norm(pvJobSel)];if(!v){el.innerHTML="";return}const r=scoreRow(v.nom,v.v,pvState),[lab,col]=lvl(r.score),A=ALIGN(r);
-  el.innerHTML=`<div class="row" style="margin-top:10px"><span><b style="font-weight:500">${esc(v.nom)}</b><small style="display:block;font-size:12.5px;font-weight:500;color:${col}">${esc(lab)}</small></span><span class="bar"><i style="width:${r.score}%;background:${col}"></i></span><strong style="color:${col}">${r.score} %</strong></div>
-  <div class="pvax">${AX.map(([k,l])=>{const c=lvl(r.ax[k])[1];return `<div style="border-top:3px solid ${c}">${l}<b style="color:${c}">${r.ax[k]} %</b></div>`}).join("")}</div>${A?`<p class="note" style="margin:8px 0 0">${esc(A[1])}</p>`:""}
-  <div class="pvcta"><p>Pourquoi ${r.score} % ? Le portrait professionnel détaille ce que ce métier vous apporte, ce qui peut vous user et comment l'ajuster à votre profil.</p><button type="button" class="btn" id="pvGo">Recevoir l'analyse complète de ce métier</button></div>`;
+  const v=VEC[norm(pvJobSel)];if(!v){el.innerHTML="";return}const r=scoreRow(v.nom,v.v,pvState),A=ALIGN(r),tot=pvAll.length,rang=pvAll.filter(x=>CMP(x,r)<0).length+1,[n,lab]=BANDE(rang,tot);
+  el.innerHTML=`<div class="row" style="margin-top:10px"><span><b style="font-weight:500">${esc(v.nom)}</b><small style="display:block;font-size:12.5px;font-weight:500">${esc(lab)}</small></span><span style="text-align:right">${dotsH(n)}<small style="display:block;font-size:12.5px">${ORD(rang)} sur ${tot}</small></span></div>
+  <div class="pvax2">${AX.map(([k,l])=>{const[c,t]=AXN(r.ax[k]);return `<div>${l}<br><span class="ch ${c}">${t}</span></div>`}).join("")}</div>${A?`<p class="note" style="margin:8px 0 0">${esc(A[1])}</p>`:""}
+  <div class="pvcta"><p>Pourquoi ce rang ? Le portrait professionnel détaille ce que ce métier vous apporte, ce qui peut vous user et comment l'ajuster à votre profil.</p><button type="button" class="btn" id="pvGo">Recevoir l'analyse complète de ce métier</button></div>`;
   $("pvGo").addEventListener("click",()=>{const t=document.querySelector('input[name=type][value=pro]');if(t){t.checked=true;t.dispatchEvent(new Event("change",{bubbles:true}))}
     if($("job"))$("job").value=v.nom;if($("date")&&pvDate)$("date").value=pvDate;$("commande").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const c=$("code");if(c)c.focus({preventScroll:true})},600)})}
 let pvHi=-1;const pvClose=()=>{$("pvJobSug").hidden=true;$("pvJob").setAttribute("aria-expanded","false");pvHi=-1};
@@ -466,7 +476,7 @@ $("domPills").addEventListener("click",e=>{const b=e.target.closest("button[data
 $("domJobs").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;const i=msel.indexOf(b.dataset.n);if(i>=0){msel.splice(i,1);mMsg("");mDraw()}else mAdd(b.dataset.n)});
 mDraw();
 const typeV=()=>document.querySelector("input[name=type]:checked").value;
-const EXL={pro:'Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et vos scores seront différents.',profil:'Quatre extraits du portrait intérieur de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos forces et vos défis seront différents.'};
+const EXL={pro:'Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et leur rang seront différents.',profil:'Quatre extraits du portrait intérieur de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos forces et vos défis seront différents.'};
 const showEx=t=>{$("exPro").hidden=t!=="pro";$("exProfil").hidden=t==="pro";$("exLead").innerHTML=EXL[t==="pro"?"pro":"profil"];document.querySelectorAll(".extabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.ex===(t==="pro"?"pro":"profil"))))};
 document.querySelectorAll(".extabs button").forEach(b=>b.addEventListener("click",()=>showEx(b.dataset.ex)));
 const sync=()=>{$("proBox").hidden=typeV()!=="pro";showEx(typeV());$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
