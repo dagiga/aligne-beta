@@ -150,6 +150,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .ch{font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap;font-weight:500}.ch.v{background:#E3EEDF;color:#2F5233}.ch.o{background:#F6E6D3;color:#7A4A1E}.ch.r{background:#F4DDD8;color:#7A2A1C}
 .axs{display:inline-flex;gap:4px;flex-wrap:wrap}.dots{color:#C17F4A;letter-spacing:3px;font-size:16px}.dots s{color:#E2D5C3;text-decoration:none}
 .legf{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--alt)}.legf p{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}
+.pvd2{position:relative}.pvex{min-height:0;width:auto;border:0;background:none;color:var(--mute);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:2px 0;margin:6px 0 0 34px}.pvexl .pvex{margin:0}.pvexl{margin:10px 0 0;font-size:13px}
 .pvd2{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvd2h{display:flex;align-items:center;gap:0;flex-wrap:wrap}.pvd2h b{font-weight:500;flex:1;min-width:140px}
 .pvjs{display:flex;flex-wrap:wrap;gap:6px;margin-left:34px}.pvjs span{font-size:13px;background:var(--paper);border:1px solid var(--hair);border-radius:999px;padding:3px 10px 3px 4px;color:var(--soft)}.pvjs em{font-style:normal;display:inline-block;min-width:24px;margin-right:6px;padding:1px 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:11.5px;text-align:center}
 .pvrk{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:12px;margin-right:8px}
@@ -412,7 +413,7 @@ const scoreRow=(nom,v,N)=>{const ax={};for(const[k]of AX)ax[k]=v[base(N[k])-1]*1
 const DOM={};for(const g in MET)for(const n in MET[g])DOM[norm(n)]=g;
 
 const $=id=>document.getElementById(id);
-var pvState=null,pvJobSel=null,pvDate=null,pvAll=[];
+var pvState=null,pvJobSel=null,pvDate=null,pvAll=[],pvDoms=[],pvExcl=[];
 const CMP=(a,b)=>b.score-a.score||b.ax.ame-a.ax.ame||b.ax.expression-a.ax.expression||b.ax.esprit-a.ax.esprit;
 const ORD=n=>n===1?"1er":n+"e",AXN=p=>p>=80?["v","nourri"]:p>=60?["o","en partie"]:["r","peu nourri"];
 const BANDE=(rang,total)=>{const q=rang/Math.max(1,total);return q<=.05?[5,"Parmi vos métiers les plus alignés"]:q<=.15?[4,"Forte résonance pour votre profil"]:q<=.40?[3,"Bonne résonance pour votre profil"]:q<=.70?[2,"Résonance modeste pour votre profil"]:[1,"Résonance faible pour votre profil"]};
@@ -424,14 +425,26 @@ function preview(txt){const p=parseDate(txt);if(!p)return false;const N=compute(
   $("pvLab").textContent="Votre aperçu : "+p.txt;$("pvBadge").textContent="Votre aperçu";$("pvBadge").classList.add("me");$("pvTopH").textContent="Vos 3 pistes de métiers";
   $("pvTri").innerHTML=yantraInner(520,300);
   $("pvNums").innerHTML=DIMS.map(([k,l])=>`<div class="num" style="--dc:${DHEX[k]}">${l}<b>${N[k]}</b>${esc(REF[B[k]].t)}</div>`).join("");
-  const doms=Object.entries(MET).map(([g,o])=>{const js=Object.entries(o).map(([n,v])=>scoreRow(n,v,N)).sort((a,b)=>b.score-a.score||a.nom.localeCompare(b.nom,"fr")).slice(0,3);return {g,js,score:Math.round(js.reduce((a,r)=>a+r.score,0)/js.length)}}).sort((a,b)=>b.score-a.score||a.g.localeCompare(b.g,"fr")).slice(0,3);
+  pvDoms=Object.entries(MET).map(([g,o])=>{const js=Object.entries(o).map(([n,v])=>scoreRow(n,v,N)).sort((a,b)=>b.score-a.score||a.nom.localeCompare(b.nom,"fr")).slice(0,3);return {g,js,score:Math.round(js.reduce((a,r)=>a+r.score,0)/js.length)}}).sort((a,b)=>b.score-a.score||a.g.localeCompare(b.g,"fr"));
   pvAll=Object.values(MET).flatMap(o=>Object.entries(o).map(([n,v])=>scoreRow(n,v,N)));
-  const rgOf=r=>pvAll.filter(x=>CMP(x,r)<0).length+1,tot=pvAll.length;
-  $("pvTop").innerHTML=doms.map((d,i)=>{const m={};AX.forEach(([k])=>m[k]=Math.round(d.js.reduce((a,r)=>a+r.ax[k],0)/d.js.length));const best=rgOf(d.js[0]),[n]=BANDE(best,tot);
-    return `<div class="pvd2"><div class="pvd2h"><span class="pvrk">${i+1}</span><b>${esc(d.g)}</b>${fleurSVG({ame:m.ame,expression:m.expression,esprit:m.esprit,chemin:m.chemin},44)}</div>
-    <div class="pvjs">${d.js.map(r=>`<span><em>${ORD(rgOf(r))}</em>${esc(r.nom)}</span>`).join("")}</div></div>`}).join("")+`<div class="legf">${fleurSVG({ame:90,expression:90,esprit:90,chemin:90},40)}<p><strong>Lire la fleur :</strong> un pétale par axe (motivation en haut à gauche, action en haut à droite, pensée en bas à droite, direction en bas à gauche). Grand et vert : nourri ; ocre : en partie ; petit et rouge : peu nourri. Les numéros sont les rangs parmi ${tot} métiers.</p></div>`;
+  pvDomDraw();
   pvState=N;pvDate=p.txt;pvJobDraw();
   return p}
+// Pistes de l'aperçu : la personne peut écarter jusqu'à 5 domaines ; ils sont recopiés dans le formulaire du portrait pro
+function pvDomDraw(){const tot=pvAll.length,rgOf=r=>pvAll.filter(x=>CMP(x,r)<0).length+1;
+  const doms=pvDoms.filter(d=>!pvExcl.includes(d.g)).slice(0,3);
+  $("pvTop").innerHTML=doms.map((d,i)=>{const m={};AX.forEach(([k])=>m[k]=Math.round(d.js.reduce((a,r)=>a+r.ax[k],0)/d.js.length));
+    return `<div class="pvd2"><div class="pvd2h"><span class="pvrk">${i+1}</span><b>${esc(d.g)}</b>${fleurSVG({ame:m.ame,expression:m.expression,esprit:m.esprit,chemin:m.chemin},44)}</div>
+    <div class="pvjs">${d.js.map(r=>`<span><em>${ORD(rgOf(r))}</em>${esc(r.nom)}</span>`).join("")}</div>
+    ${pvExcl.length<5?`<button type="button" class="pvex" data-ex="${esc(d.g)}" aria-label="Écarter le domaine ${esc(d.g)}">Pas pour moi ×</button>`:""}</div>`}).join("")
+  +(pvExcl.length?`<p class="note pvexl">Domaines écartés : ${pvExcl.map(esc).join(", ")} · <button type="button" class="pvex" data-reset="1">tout réafficher</button>${pvExcl.length>=5?" (5 au plus)":""}</p>`:"")
+  +`<p class="note" style="margin:8px 0 0;font-size:12.5px">Une piste qui vous surprend mérite parfois un second regard avant d'être écartée.</p>`
+  +`<div class="legf">${fleurSVG({ame:90,expression:90,esprit:90,chemin:90},40)}<p><strong>Lire la fleur :</strong> un pétale par axe (motivation en haut à gauche, action en haut à droite, pensée en bas à droite, direction en bas à gauche). Grand et vert : nourri ; ocre : en partie ; petit et rouge : peu nourri. Les numéros sont les rangs parmi ${tot} métiers.</p></div>`;
+  pvExclSync()}
+function pvExclSync(){if(typeof exSel==="undefined"||!$("exPills"))return;exSel=pvExcl.slice();
+  document.querySelectorAll("#exPills button").forEach(b=>{const on=exSel.includes(b.dataset.g);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})}
+$("pvTop").addEventListener("click",e=>{const b=e.target.closest("button.pvex");if(!b)return;
+  if(b.dataset.reset)pvExcl=[];else if(pvExcl.length<5&&!pvExcl.includes(b.dataset.ex))pvExcl.push(b.dataset.ex);pvDomDraw()});
 preview("25/02/1980");pvDate=null;$("pvLab").textContent="Exemple fictif : personne née le 25/02/1980";$("pvBadge").textContent="Exemple";$("pvBadge").classList.remove("me");$("pvTopH").textContent="Ses 3 pistes de métiers (exemple)";
 $("tryForm").addEventListener("submit",e=>{e.preventDefault();const p=preview($("tryDate").value);
   $("tryMsg").textContent=p?"Calcul immédiat dans votre navigateur : rien n'est envoyé.":"Date attendue au format JJ/MM/AAAA, par exemple 25/02/1980.";
@@ -478,7 +491,7 @@ $("metQ").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefaul
 $("metQ").addEventListener("blur",()=>setTimeout(mClose,150));
 $("metSug").addEventListener("mousedown",e=>{const d=e.target.closest("[data-n]");if(d){e.preventDefault();mAdd(d.dataset.n)}});
 $("metChips").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){msel.splice(+b.dataset.i,1);mMsg("");mDraw()}});
-let exSel=[];$("exPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" class="ex" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
+var exSel=[];$("exPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" class="ex" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
 $("exPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,i=exSel.indexOf(g);if(i>=0)exSel.splice(i,1);else exSel.push(g);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",String(i<0))});
 $("domPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join("");
 $("domPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const on=!b.classList.contains("on");document.querySelectorAll("#domPills button").forEach(x=>x.classList.remove("on"));
