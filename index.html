@@ -155,7 +155,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">Aligné·e<span class="beta">bêta</span><small>la numérologie selon la méthode de résonance</small></div>
-  <nav aria-label="Menu"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a></nav>
+  <nav aria-label="Menu"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a><a href="offrir.html">Offrir un portrait</a></nav>
   <a class="btn" href="#commande">Demander mon portrait</a>
 </div></header>
 
@@ -316,7 +316,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 </main>
 
-<footer><div class="wrap">Aligné·e · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a></div></footer>
+<footer><div class="wrap">Aligné·e · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir un portrait</a></div></footer>
 
 <script>
 // ============ RÉGLAGE : adresse du webhook N8N ============
@@ -483,6 +483,7 @@ $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier 
 for(const r of document.querySelectorAll("input[name=type]"))r.addEventListener("change",sync);sync();
 for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("click",()=>{document.querySelector(`input[name=type][value=${b.dataset.pick}]`).checked=true;sync();$("commande").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("code").focus({preventScroll:true}),400)});
 const upsell=(code,pro)=>pro?`<div class="upsell"><strong style="color:var(--head)">Et pour aller plus profond ?</strong> Le portrait intérieur éclaire l’essentiel de qui vous êtes, au-delà du travail : votre façon de penser, d’aimer, d’agir et d’évoluer.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=profil#commande">Demander aussi mon portrait intérieur</a></div></div>`:`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait professionnel applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait professionnel</a></div></div>`;
+const offrir=code=>`<p class="hint" style="margin-top:14px">Envie de faire découvrir Aligné·e ? <a href="offrir.html?c=${encodeURIComponent(code)}">Offrez un portrait à un proche</a> : il recevra une carte à votre nom, sans rien prendre sur votre crédit.</p>`;
 let busy=false;
 $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("msg");m.className="msg err";
   const p=parseDate($("date").value),email=$("email").value.trim();
@@ -496,7 +497,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
-    if(r.ok&&j.ok){$("contenu").hidden=true;document.querySelectorAll('a[href="#contenu"]').forEach(a=>a.hidden=true);$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait professionnel":"portrait intérieur"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${upsell(body.code,pro)}`;return}
+    if(r.ok&&j.ok){$("contenu").hidden=true;document.querySelectorAll('a[href="#contenu"]').forEach(a=>a.hidden=true);$("orderForm").innerHTML=`<div class="done"><strong>Merci${body.prenom?" "+esc(body.prenom):""} !</strong><br>Votre ${pro?"portrait professionnel":"portrait intérieur"} est en cours de rédaction. Il arrivera à ${esc(email)} dans quelques minutes. Pensez à vérifier vos indésirables.</div>${upsell(body.code,pro)}${offrir(body.code)}`;return}
     m.className="msg err";m.textContent=j.error||"La demande n'a pas abouti. Réessayez dans un moment."}
   catch(err){m.className="msg err";m.textContent="Le service est momentanément injoignable. Réessayez dans un moment."}
   busy=false;$("send").disabled=false});
