@@ -134,7 +134,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 #metBox.hl{border-color:var(--cta);box-shadow:0 0 0 3px rgba(212,137,42,.18)}
 .upsell{margin-top:14px;background:var(--alt);border-radius:14px;padding:16px 18px}
 @media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
+.menuBtn{display:none;align-items:center;gap:6px;width:auto;min-height:0;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--head);font-size:14.5px;cursor:pointer;margin-left:auto}
+@media(max-width:640px){.two,.three{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}#menuNav{display:none}#menuNav.open{display:flex;flex-direction:column;gap:0;order:3;width:100%;border-top:1px solid var(--hair);padding-top:6px}#menuNav.open a{padding:11px 2px;border-bottom:1px solid var(--hair)}.menuBtn{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.mchips:empty{display:none}
 .mchip{display:inline-flex;align-items:center;gap:6px;background:var(--alt);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px}
@@ -166,7 +167,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">Aligné·e<span class="beta">bêta</span><small>la numérologie selon la méthode de résonance</small></div>
-  <nav aria-label="Menu"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a><a href="explorer.html" title="Réservé aux personnes qui ont un code">Explorateur de métiers</a><a href="offrir.html">Offrir un portrait</a></nav>
+  <nav aria-label="Menu" id="menuNav"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a><a href="explorer.html" title="Réservé aux personnes qui ont un code">Explorateur de métiers</a><a href="offrir.html">Offrir un portrait</a></nav>
+  <button type="button" class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menuNav">☰ Menu</button>
   <a class="btn" href="#commande">Demander mon portrait</a>
 </div></header>
 
@@ -363,6 +365,10 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <footer><div class="wrap">Aligné·e · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir un portrait</a></div></footer>
 
 <script>
+(function(){const b=document.getElementById("menuBtn"),n=document.getElementById("menuNav");if(!b||!n)return;
+  b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.textContent=o?"✕ Fermer":"☰ Menu"});
+  n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰ Menu"}})})();
+
 // ============ RÉGLAGE : adresse du webhook N8N ============
 const WEBHOOK_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-beta";
 // ==========================================================
