@@ -141,7 +141,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .mchip button{border:0;background:transparent;color:var(--head);font-size:18px;line-height:1;cursor:pointer;padding:0 4px;min-height:0;width:auto}
 .mpw{position:relative}.msug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(28,20,16,.12);max-height:320px;overflow:auto;padding:4px}
 .msug div{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}.msug div small{display:block;color:var(--mute);font-size:12px}.msug div.on,.msug div:hover{background:var(--alt)}
-.mdom{margin-top:10px}.mdom summary{cursor:pointer;font-size:14px;color:var(--accT)}.mpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mpills:empty{display:none}
+.mdom{margin-top:10px}.exadd>summary{display:inline-block;margin-top:6px;padding:8px 14px;border:1px dashed var(--accT);border-radius:999px;font-size:14px;list-style:none}.exadd>summary::-webkit-details-marker{display:none}.exadd[open]>summary{border-style:solid;margin-bottom:8px}.mdom summary{cursor:pointer;font-size:14px;color:var(--accT)}.mpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mpills:empty{display:none}
 .mpills button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}.mpills button.on{background:var(--head);color:#FFFDF8;border-color:var(--head)}
 .mpills button.ex.on{background:var(--paper);color:var(--mute,#8A7E72);border-color:#A8452F;text-decoration:line-through}
 .pvdom{margin-top:10px}.pvdom .row{margin-top:2px}.pvdom small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
@@ -259,6 +259,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
             <label for="job"><span id="jobLab">Métier ou fonction actuelle</span><input id="job" type="text" maxlength="80" placeholder="Ex. : comptable"></label>
             <label for="secteur">Secteur et type de structure<input id="secteur" type="text" maxlength="150" placeholder="Ex. : PME de 20 personnes, bureau"></label>
           </div>
+          <div id="aimeBox" hidden>
+            <p class="hint" style="margin:10px 0 0"><strong>Vous aimez ce métier ?</strong> Dites ce qui vous y plaît (2 au plus) : votre portrait ne le classera pas, il montrera ce qu'il nourrit déjà en vous et comment nourrir le reste.</p>
+            <div class="mpills exr" id="exr1"></div>
+          </div>
+          <details class="mdom exadd" id="exm2box"><summary>+ Une autre activité que vous aimez (à côté de votre emploi, par exemple)</summary>
+            <div class="exm"><input id="exm2" type="text" maxlength="80" aria-label="Autre activité exercée" placeholder="Ex. : soins énergétiques, gestion de biens"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr2"></div></div>
+          </details>
         </fieldset>
         <fieldset style="margin-top:14px">
           <legend>Votre question</legend>
@@ -275,14 +282,6 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
             <p id="metMsg" class="hint" style="margin-top:6px"></p>
           </div>
           <p class="hint" style="margin:10px 0 0">Pas d'idée précise ? Laissez vide : le portrait vous proposera vos 10 métiers les plus alignés.</p>
-        </fieldset>
-        <fieldset style="margin-top:14px">
-          <legend>Un métier que vous exercez et aimez ?</legend>
-          <p class="hint" style="margin:0 0 8px">Facultatif. Votre portrait ne le classera pas : il montrera ce qu'il nourrit déjà en vous et comment nourrir le reste, sans en changer.</p>
-          <div class="exm" data-n="1"><input id="exm1" type="text" maxlength="80" placeholder="Ex. : ingénieur de maintenance"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr1"></div></div>
-          <details class="mdom" id="exm2box"><summary>Ajouter un second métier (une activité à côté, par exemple)</summary>
-            <div class="exm" data-n="2"><input id="exm2" type="text" maxlength="80" placeholder="Ex. : soins énergétiques"><label class="chk" style="margin-top:6px"><input type="checkbox" id="exm2c" checked> Exercé en complément</label><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr2"></div></div>
-          </details>
         </fieldset>
         <fieldset style="margin-top:14px">
           <legend>Des univers qui vous attirent ?</legend>
@@ -556,6 +555,7 @@ if(location.hash==="#confidentialite")openConf();
 const syncMet=()=>{const v=$("but").value,on=v==="Changer de métier"||v==="Choisir des études ou une orientation";$("metBox").classList.toggle("hl",on);$("metNudge").hidden=!on};
 $("but").addEventListener("change",syncMet);
 const LABS={"Étudiant ou en orientation":["Vos études ou votre domaine","Ce que vous étudiez, vos stages, vos activités"],"En recherche d'emploi":["Votre dernier métier ou fonction","Les tâches de votre dernier poste"],"En réflexion ou en reconversion":["Votre métier actuel ou le dernier","Vos tâches principales"]};
+const aimeUpd=()=>{$("aimeBox").hidden=!$("job").value.trim()||$("sit").value==="Étudiant ou en orientation"};$("job").addEventListener("input",aimeUpd);$("sit").addEventListener("change",aimeUpd);aimeUpd();
 $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier ou fonction actuelle","Vos tâches principales"];$("jobLab").textContent=l[0];$("tachesLab").textContent=l[1]});
 {const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="profil")document.querySelector("input[name=type][value=profil]").checked=true}
 
@@ -572,7 +572,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[1,2].map(n=>({metier:$("exm"+n).value.trim(),complement:n===2?$("exm2c").checked:false,raisons:exr[n].slice()})).filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:exr[1].length&&!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},{metier:$("exm2").value.trim(),complement:!!$("job").value.trim(),raisons:exr[2].slice()}].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
