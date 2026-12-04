@@ -166,7 +166,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">Aligné·e<span class="beta">bêta</span><small>la numérologie selon la méthode de résonance</small></div>
-  <nav aria-label="Menu"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a><a href="offrir.html">Offrir un portrait</a></nav>
+  <nav aria-label="Menu"><a href="#offres">Les offres</a><a href="#contenu">Ce que vous recevez</a><a href="#confidentialite">Confidentialité</a><a href="explorer.html">Explorer les métiers</a><a href="offrir.html">Offrir un portrait</a></nav>
   <a class="btn" href="#commande">Demander mon portrait</a>
 </div></header>
 
@@ -263,8 +263,11 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
             <p class="hint" style="margin:10px 0 0"><strong>Vous aimez ce métier ?</strong> Dites ce qui vous y plaît (2 au plus) : votre portrait ne le classera pas, il montrera ce qu'il nourrit déjà en vous et comment nourrir le reste.</p>
             <div class="mpills exr" id="exr1"></div>
           </div>
-          <details class="mdom exadd" id="exm2box"><summary>+ Une autre activité que vous aimez (à côté de votre emploi, par exemple)</summary>
-            <div class="exm"><input id="exm2" type="text" maxlength="80" aria-label="Autre activité exercée" placeholder="Ex. : soins énergétiques, gestion de biens"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr2"></div></div>
+          <details class="mdom exadd" id="exm2box"><summary>+ Une autre activité que vous exercez et aimez (à côté de votre emploi, par exemple)</summary>
+            <div class="exm"><input id="exm2" type="text" maxlength="80" aria-label="Autre activité exercée et aimée" placeholder="Ex. : soins énergétiques, gestion de biens"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr2"></div></div>
+            <details class="mdom exadd" id="exm3box"><summary>+ Une troisième activité exercée et aimée</summary>
+              <div class="exm"><input id="exm3" type="text" maxlength="80" aria-label="Troisième activité exercée et aimée" placeholder="Ex. : location de garages"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr3"></div></div>
+            </details>
           </details>
         </fieldset>
         <fieldset style="margin-top:14px">
@@ -530,8 +533,8 @@ $("ptMoment").innerHTML=PT_MOMENTS.map(x=>`<button type="button" data-v="${esc(x
 $("ptThemes").innerHTML=PT_THEMES.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join("");
 $("ptMoment").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;ptMoment=ptMoment===b.dataset.v?"":b.dataset.v;document.querySelectorAll("#ptMoment button").forEach(x=>{const on=x.dataset.v===ptMoment;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
 $("ptThemes").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const v=b.dataset.v,i=ptThemes.indexOf(v);if(i>=0)ptThemes.splice(i,1);else{if(ptThemes.length>=2)ptThemes.shift();ptThemes.push(v)}document.querySelectorAll("#ptThemes button").forEach(x=>{const on=ptThemes.includes(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
-var uvSel=[],exr={1:[],2:[]};const RAISONS_F=[[1,"L'autonomie"],[2,"L'équipe, la relation"],[3,"Créer, construire"],[4,"La sécurité, protéger, le cadre"],[5,"Le terrain, la variété"],[6,"Transmettre, prendre soin"],[7,"La technique, résoudre des problèmes"],[8,"La reconnaissance, les responsabilités"],[9,"Être utile à la collectivité"]];
-[1,2].forEach(n=>{$("exr"+n).innerHTML=RAISONS_F.map(([v,l])=>`<button type="button" data-r="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
+var uvSel=[],exr={1:[],2:[],3:[]};const RAISONS_F=[[1,"L'autonomie"],[2,"L'équipe, la relation"],[3,"Créer, construire"],[4,"La sécurité, protéger, le cadre"],[5,"Le terrain, la variété"],[6,"Transmettre, prendre soin"],[7,"La technique, résoudre des problèmes"],[8,"La reconnaissance, les responsabilités"],[9,"Être utile à la collectivité"]];
+[1,2,3].forEach(n=>{$("exr"+n).innerHTML=RAISONS_F.map(([v,l])=>`<button type="button" data-r="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
   $("exr"+n).addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;const v=+b.dataset.r,A=exr[n],i=A.indexOf(v);if(i>=0)A.splice(i,1);else{if(A.length>=2)A.shift();A.push(v)}document.querySelectorAll("#exr"+n+" button").forEach(x=>{const o=A.includes(+x.dataset.r);x.classList.toggle("on",o);x.setAttribute("aria-pressed",String(o))})})});
 $("uvPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
 function uvDraw(){document.querySelectorAll("#uvPills button").forEach(b=>{const o=uvSel.includes(b.dataset.g);b.classList.toggle("on",o);b.setAttribute("aria-pressed",String(o))});document.querySelectorAll("#exPills button").forEach(b=>{const o=exSel.includes(b.dataset.g);b.classList.toggle("on",o);b.setAttribute("aria-pressed",String(o))})}
@@ -572,7 +575,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:exr[1].length&&!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},{metier:$("exm2").value.trim(),complement:!!$("job").value.trim(),raisons:exr[2].slice()}].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:exr[1].length&&!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},...[2,3].map(n=>({metier:$("exm"+n).value.trim(),complement:!!$("job").value.trim(),raisons:exr[n].slice()}))].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
