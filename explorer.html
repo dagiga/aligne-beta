@@ -264,7 +264,8 @@ async function api(body) {
     const j = await r.json().catch(() => ({})); busy = false; if (j.quota !== undefined) quotaShow(j.quota); if (!j.ok) { msg(j.error || "La demande n'a pas abouti. Réessayez dans un moment.", true); return null } return j }
   catch (e) { busy = false; msg("Connexion impossible. Vérifiez votre connexion et réessayez.", true); return null }
 }
-const carte = r => `<div class="card">${fleur(r.ax)}<div><h3>${esc(r.nom)}</h3><small>${esc(r.dom)} · ${ord(r.rang)} sur ${r.total} · ${esc(r.label)}</small>${chips(r)}</div>${ondes(r.niveau)}
+const acc = r => r.acces ? `<p style="margin:6px 0 0;font-size:13px;color:#7A5A2E;background:#EFE6D8;border-radius:10px;padding:5px 10px">${esc(r.acces)} À envisager plutôt par une passerelle ou une variante plus accessible.</p>` : "";
+const carte = r => `<div class="card">${fleur(r.ax)}<div><h3>${esc(r.nom)}</h3><small>${esc(r.dom)} · ${ord(r.rang)} sur ${r.total} · ${esc(r.label)}</small>${chips(r)}${acc(r)}</div>${ondes(r.niveau)}
    <div class="acts"><button type="button" class="p" data-f="${esc(r.nom)}">${deja.includes(r.nom) ? "Ouvrir ma fiche" : "Fiche détaillée"}</button></div></div>`;
 // La vue suit toujours la sélection et la date : elle est entièrement recalculée, jamais complétée
 async function vue() {
@@ -285,7 +286,7 @@ async function vue() {
 function ficheH(f) {
   return `<div class="fiche"><div class="card" style="border:0;padding:0;background:none">${fleur(f.ax, 64)}<div><h2>${esc(f.nom)}</h2><small>${esc(f.dom)} · ${ord(f.rang)} sur ${f.total} · ${esc(f.label)}</small></div>${ondes(f.niveau)}</div>
    <p style="margin:12px 0 0">${esc(f.synthese)}</p><div class="axg">${AXL.map(([k, l]) => `<div><span class="chp ${CL(f.ax[k])}">${l} : ${esc(f.axn[k])}</span><p>${esc(f.axes[k])}</p></div>`).join("")}</div>
-   ${f.user ? `<p style="margin:14px 0 0"><strong>Ce qui pourrait vous user : </strong>${esc(f.user)}</p>` : ""}${f.acces ? `<p style="margin:6px 0 0"><strong>Pour y accéder : </strong>${esc(f.acces)}</p>` : ""}</div>` }
+   ${acc(f)}${f.user ? `<p style="margin:14px 0 0"><strong>Ce qui pourrait vous user : </strong>${esc(f.user)}</p>` : ""}${f.acces ? `<p style="margin:6px 0 0"><strong>Pour y accéder : </strong>${esc(f.acces)}</p>` : ""}</div>` }
 async function fiche(n) {
   if (busy) return;
   const g = gen; msg("Rédaction de votre fiche, une vingtaine de secondes…"); const j = await api({ action: "fiche", metier: n }); if (!j || g !== gen) return;
