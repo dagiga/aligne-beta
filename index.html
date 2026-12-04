@@ -183,6 +183,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   <div class="preview" aria-live="polite">
     <div class="pvhead"><p class="note" style="color:#E8C9A0" id="pvLab">Exemple fictif : personne née le 25/02/1980</p><span class="pvb" id="pvBadge">Exemple</span></div>
     <svg id="pvTri" viewBox="0 0 520 300" role="img" aria-label="Triangle de résonance"></svg>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:#F0E6D3;margin:-4px 0 10px"><span><svg width="30" height="8" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="4" x2="29" y2="4" stroke="#FFFDF8" stroke-width="3"/></svg>se renforcent</span><span><svg width="30" height="8" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="4" x2="29" y2="4" stroke="#FFFDF8" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/></svg>à équilibrer</span><span>Au centre : le chemin de vie</span></div>
     <div class="nums" id="pvNums"></div>
     <div class="top3"><p class="note" style="font-weight:500" id="pvTopH">Ses 3 pistes de métiers (exemple)</p><div id="pvTop"></div>
       <div class="pvjob"><label for="pvJob" class="note" style="font-weight:500;display:block;margin-top:14px">Et votre métier actuel ?</label><div class="mpw"><input type="text" id="pvJob" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pvJobSug" placeholder="Tapez votre métier, par ex. comptable"><div id="pvJobSug" class="msug" role="listbox" hidden></div></div><div id="pvJobRes"></div></div>
@@ -229,6 +230,23 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         <label for="date">Date de naissance<input id="date" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" required></label>
       </div>
 
+      <div id="intBox">
+        <p class="step"><i>3</i>Pour un portrait plus proche de vous</p>
+        <p class="hint" style="margin:8px 0 12px">Tout est facultatif. N'indiquez ni nom de famille, ni information de santé.</p>
+        <fieldset>
+          <legend>Où en êtes-vous en ce moment ?</legend>
+          <div class="mpills" id="ptMoment"></div>
+        </fieldset>
+        <fieldset style="margin-top:14px">
+          <legend>Ce que vous aimeriez éclairer <small style="font-weight:400">(2 au plus)</small></legend>
+          <div class="mpills" id="ptThemes"></div>
+          <label for="ptQuestion" style="margin-top:12px">Et, si vous le souhaitez : qu'aimeriez-vous apprendre de vous ?<input id="ptQuestion" type="text" maxlength="200" placeholder="Par exemple : pourquoi je doute autant avant de me lancer"></label>
+        </fieldset>
+        <fieldset style="margin-top:14px">
+          <legend>Un trait sur lequel vous avez déjà beaucoup travaillé</legend>
+          <label for="ptTravail" style="margin:0"><span class="hint" style="display:block;margin-bottom:6px">Le portrait en tiendra compte au lieu de vous le présenter comme un défi actuel.</span><input id="ptTravail" type="text" maxlength="200" placeholder="Par exemple : j'avais du mal avec le changement, je l'accueille mieux aujourd'hui"></label>
+        </fieldset>
+      </div>
       <div id="proBox" hidden>
         <p class="step"><i>3</i>Votre travail</p>
         <p class="hint" style="margin:8px 0 12px">Tout est facultatif, mais plus vous êtes précis, plus le portrait professionnel parlera de votre réalité. N'indiquez ni nom de famille, ni nom d'employeur, ni information de santé.</p>
@@ -492,6 +510,12 @@ $("metQ").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefaul
 $("metQ").addEventListener("blur",()=>setTimeout(mClose,150));
 $("metSug").addEventListener("mousedown",e=>{const d=e.target.closest("[data-n]");if(d){e.preventDefault();mAdd(d.dataset.n)}});
 $("metChips").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){msel.splice(+b.dataset.i,1);mMsg("");mDraw()}});
+var ptMoment="",ptThemes=[];
+const PT_MOMENTS=["Une période stable","Un changement en cours","Une décision à prendre","Une période difficile","Un nouvel élan","Je préfère ne pas le dire"],PT_THEMES=["Mes relations","Ma confiance","Mes choix et décisions","Mon équilibre et mon énergie","Ce qui me motive vraiment","Ma place parmi les autres"];
+$("ptMoment").innerHTML=PT_MOMENTS.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join("");
+$("ptThemes").innerHTML=PT_THEMES.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join("");
+$("ptMoment").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;ptMoment=ptMoment===b.dataset.v?"":b.dataset.v;document.querySelectorAll("#ptMoment button").forEach(x=>{const on=x.dataset.v===ptMoment;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
+$("ptThemes").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const v=b.dataset.v,i=ptThemes.indexOf(v);if(i>=0)ptThemes.splice(i,1);else{if(ptThemes.length>=2)ptThemes.shift();ptThemes.push(v)}document.querySelectorAll("#ptThemes button").forEach(x=>{const on=ptThemes.includes(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
 var exSel=[];$("exPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" class="ex" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
 $("exPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,i=exSel.indexOf(g);if(i>=0)exSel.splice(i,1);else exSel.push(g);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",String(i<0))});
 $("domPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join("");
@@ -503,7 +527,7 @@ const typeV=()=>document.querySelector("input[name=type]:checked").value;
 const EXL={pro:'Quatre extraits du portrait professionnel de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos métiers et leur rang seront différents.',profil:'Quatre extraits du portrait intérieur de Camille, une personne <strong>fictive</strong> née le 25/02/1980. Votre portrait sera calculé à partir de votre propre date de naissance : vos nombres, vos forces et vos défis seront différents.'};
 const showEx=t=>{$("exPro").hidden=t!=="pro";$("exProfil").hidden=t==="pro";$("exLead").innerHTML=EXL[t==="pro"?"pro":"profil"];document.querySelectorAll(".extabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.ex===(t==="pro"?"pro":"profil"))))};
 document.querySelectorAll(".extabs button").forEach(b=>b.addEventListener("click",()=>showEx(b.dataset.ex)));
-const sync=()=>{$("proBox").hidden=typeV()!=="pro";showEx(typeV());$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
+const sync=()=>{$("proBox").hidden=typeV()!=="pro";$("intBox").hidden=typeV()==="pro";showEx(typeV());$("send").textContent=typeV()==="pro"?"Recevoir mon portrait professionnel par email":"Recevoir mon portrait intérieur par email"};
 
 const openConf=()=>{const d=$("confDetails");if(d)d.open=true};
 document.querySelectorAll('a[href="#confidentialite"]').forEach(a=>a.addEventListener("click",openConf));
@@ -527,7 +551,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[]};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
