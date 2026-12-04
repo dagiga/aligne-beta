@@ -277,6 +277,19 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           <p class="hint" style="margin:10px 0 0">Pas d'idée précise ? Laissez vide : le portrait vous proposera vos 10 métiers les plus alignés.</p>
         </fieldset>
         <fieldset style="margin-top:14px">
+          <legend>Un métier que vous exercez et aimez ?</legend>
+          <p class="hint" style="margin:0 0 8px">Facultatif. Votre portrait ne le classera pas : il montrera ce qu'il nourrit déjà en vous et comment nourrir le reste, sans en changer.</p>
+          <div class="exm" data-n="1"><input id="exm1" type="text" maxlength="80" placeholder="Ex. : ingénieur de maintenance"><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr1"></div></div>
+          <details class="mdom" id="exm2box"><summary>Ajouter un second métier (une activité à côté, par exemple)</summary>
+            <div class="exm" data-n="2"><input id="exm2" type="text" maxlength="80" placeholder="Ex. : soins énergétiques"><label class="chk" style="margin-top:6px"><input type="checkbox" id="exm2c" checked> Exercé en complément</label><p class="hint" style="margin:8px 0 0">Ce qui vous y plaît (2 au plus)</p><div class="mpills exr" id="exr2"></div></div>
+          </details>
+        </fieldset>
+        <fieldset style="margin-top:14px">
+          <legend>Des univers qui vous attirent ?</legend>
+          <p class="hint" style="margin:0 0 4px">Facultatif, 3 au plus. Vos pistes viendront d'abord de ces univers ; six métiers « à découvrir » resteront pris ailleurs, pour ouvrir le regard.</p>
+          <div id="uvPills" class="mpills"></div>
+        </fieldset>
+        <fieldset style="margin-top:14px">
           <legend>Des domaines qui ne vous attirent pas ?</legend>
           <p class="hint" style="margin:0 0 4px">Facultatif. Touchez les domaines à écarter : ils ne figureront pas dans vos métiers les plus alignés.</p>
           <div id="exPills" class="mpills"></div>
@@ -518,8 +531,14 @@ $("ptMoment").innerHTML=PT_MOMENTS.map(x=>`<button type="button" data-v="${esc(x
 $("ptThemes").innerHTML=PT_THEMES.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join("");
 $("ptMoment").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;ptMoment=ptMoment===b.dataset.v?"":b.dataset.v;document.querySelectorAll("#ptMoment button").forEach(x=>{const on=x.dataset.v===ptMoment;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
 $("ptThemes").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const v=b.dataset.v,i=ptThemes.indexOf(v);if(i>=0)ptThemes.splice(i,1);else{if(ptThemes.length>=2)ptThemes.shift();ptThemes.push(v)}document.querySelectorAll("#ptThemes button").forEach(x=>{const on=ptThemes.includes(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})});
+var uvSel=[],exr={1:[],2:[]};const RAISONS_F=[[1,"L'autonomie"],[2,"L'équipe, la relation"],[3,"Créer, construire"],[4,"La sécurité, protéger, le cadre"],[5,"Le terrain, la variété"],[6,"Transmettre, prendre soin"],[7,"La technique, résoudre des problèmes"],[8,"La reconnaissance, les responsabilités"],[9,"Être utile à la collectivité"]];
+[1,2].forEach(n=>{$("exr"+n).innerHTML=RAISONS_F.map(([v,l])=>`<button type="button" data-r="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
+  $("exr"+n).addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;const v=+b.dataset.r,A=exr[n],i=A.indexOf(v);if(i>=0)A.splice(i,1);else{if(A.length>=2)A.shift();A.push(v)}document.querySelectorAll("#exr"+n+" button").forEach(x=>{const o=A.includes(+x.dataset.r);x.classList.toggle("on",o);x.setAttribute("aria-pressed",String(o))})})});
+$("uvPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
+function uvDraw(){document.querySelectorAll("#uvPills button").forEach(b=>{const o=uvSel.includes(b.dataset.g);b.classList.toggle("on",o);b.setAttribute("aria-pressed",String(o))});document.querySelectorAll("#exPills button").forEach(b=>{const o=exSel.includes(b.dataset.g);b.classList.toggle("on",o);b.setAttribute("aria-pressed",String(o))})}
+$("uvPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,i=uvSel.indexOf(g);if(i>=0)uvSel.splice(i,1);else{if(uvSel.length>=3)uvSel.shift();uvSel.push(g);const k=exSel.indexOf(g);if(k>=0)exSel.splice(k,1)}uvDraw()});
 var exSel=[];$("exPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" class="ex" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("");
-$("exPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,i=exSel.indexOf(g);if(i>=0)exSel.splice(i,1);else exSel.push(g);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",String(i<0))});
+$("exPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const g=b.dataset.g,i=exSel.indexOf(g);if(i>=0)exSel.splice(i,1);else{exSel.push(g);const k=uvSel.indexOf(g);if(k>=0)uvSel.splice(k,1)}uvDraw()});
 $("domPills").innerHTML=Object.keys(MET).map(g=>`<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join("");
 $("domPills").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const on=!b.classList.contains("on");document.querySelectorAll("#domPills button").forEach(x=>x.classList.remove("on"));
   if(!on){$("domJobs").innerHTML="";return}b.classList.add("on");$("domJobs").innerHTML=Object.keys(MET[b.dataset.g]).map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");mDraw()});
@@ -553,7 +572,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
   const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
-    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
+    sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[1,2].map(n=>({metier:$("exm"+n).value.trim(),complement:n===2?$("exm2c").checked:false,raisons:exr[n].slice()})).filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let j={};try{j=await r.json()}catch(_){}
