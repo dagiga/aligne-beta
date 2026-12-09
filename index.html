@@ -169,7 +169,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvrk{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:12px;margin-right:8px}
 .pvax2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax2 div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax2 .ch{display:inline-block;margin-top:3px}
 @media(max-width:640px){.pvax2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}.pvshare{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line)}.pvshare p{margin:0 0 8px;font-size:14px;color:var(--soft)}.pvsh{display:flex;flex-wrap:wrap;gap:8px}.pvsh .btn{flex:1 1 140px;min-height:40px;font-size:14px}
+.pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}.nocode{margin:10px 0 4px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:var(--paper)}.nocode summary{cursor:pointer;font-weight:500;color:var(--head);font-size:15px}.nocode[open] summary{margin-bottom:4px}.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft)}.chk input{width:auto;min-height:0;margin-top:3px}.pvshare{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line)}.pvshare p{margin:0 0 8px;font-size:14px;color:var(--soft)}.pvsh{display:flex;flex-wrap:wrap;gap:8px}.pvsh .btn{flex:1 1 140px;min-height:40px;font-size:14px}
 .pvax div{border-radius:0 0 8px 8px}
 .extabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.extabs button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:8px 16px;font:500 15px "DM Sans",sans-serif;cursor:pointer}.extabs button[aria-selected=true]{background:var(--head);color:#FFFDF8;border-color:var(--head)}
 </style>
@@ -244,6 +244,14 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         <label for="code">Code bêta<input id="code" type="text" autocomplete="off" placeholder="ALIGNE-XXXX-XXXX" required></label>
         <label for="email">Votre email<input id="email" type="email" autocomplete="email" placeholder="prenom@exemple.be" required></label>
       </div>
+      <details class="nocode" id="noCode"><summary>Pas encore de code ? Recevez votre accès gratuit</summary>
+        <p class="hint" style="margin:6px 0 10px">Pendant la bêta, l'accès est gratuit : indiquez votre prénom et votre email, votre code arrive par email dans quelques minutes.</p>
+        <div class="two"><label for="ncPrenom">Prénom<input id="ncPrenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
+        <label for="ncEmail">Email<input id="ncEmail" type="email" autocomplete="email" placeholder="prenom@exemple.be"></label></div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="ncAccord"> J'accepte de recevoir mon accès par email. Mon adresse ne servira qu'à mes portraits Aligné·e.</label>
+        <button type="button" class="btn ghost" id="ncGo" style="margin-top:10px">Recevoir mon accès</button>
+        <p class="msg" id="ncMsg" role="status" style="margin-top:8px"></p>
+      </details>
       <div class="two">
         <label for="prenom">Prénom (facultatif)<input id="prenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
         <label for="date">Date de naissance<input id="date" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" required></label>
@@ -527,7 +535,7 @@ const mMsg=t=>{$("metMsg").textContent=t||""};
 function jobFind(raw,excl){const q=norm(String(raw||"").trim());if(q.length<2)return [];const w=q.split(/\s+/);
   return MLIST.map(x=>{const ws=x.k.split(/[\s,'’/()-]+/);if(!w.every(t=>x.k.includes(t)))return null;return {...x,s:(x.k.startsWith(q)?3:0)+(w.every(t=>ws.some(v=>v.startsWith(t)))?2:0)}}).filter(x=>x&&!(excl||[]).includes(x.n)).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,"fr")).slice(0,8)}
 // 1.6 : image de partage « Mon métier vu par mon profil », dessinée dans le navigateur (aucune date de naissance, rien n'est envoyé)
-const QRM=["11111110111101000111101111111","10000010110001001100101000001","10111010010101101010101011101","10111010101110010101001011101","10111010001010111001101011101","10000010010111001111001000001","11111110101010101010101111111","00000000110010101111100000000","10110111011101000101001001011","01000101111001001111111110001","11110110110001001010010000110","01001000001010000011110010001","01011110000100110100100001100","00110001010000111101001000111","00010110011011001001001110111","00111101111110100000000110010","11010111000100100011100111010","00111100110100110100100101110","10110111111011111000001110100","00100001101001101100001100100","01011011100101111111111111100","00000000111100000111100011111","11111110111110101101101011010","10000010111111100010100011011","10111010010010010100111110100","10111010111100011101110111001","10111010100111101111100100101","10000010011000001000100011010","11111110110000110011111000010"];
+const QRM=["111111101010001000110001001111111","100000100011010010100010001000001","101110100001011100110111001011101","101110100001000010100000101011101","101110101011001011100111101011101","100000101111101001000100001000001","111111101010101010101010101111111","000000000111110000110110100000000","011111110010100001000000100110001","001010001001001001111001001101101","110000111100001001001010010010110","101100001001111111101110110011111","000010101011010010001011100111011","011011000001000010111011001000111","010111110011100101101010111111110","010101001011001101100100011011100","011001110000100000101010110110001","001001010110101011111101001101101","101010110110010111000000011110100","110000001001011000100111010111111","101101111011011000011010010111011","101100001110110010111111001001001","100111100111110110001010010010110","101111010111010001001110000001100","100111101110100100010010111110011","000000001000101100011100100010101","111111101110101011100001101010110","100000101101001001001101100011110","101110101010000100101010111111001","101110101001111001110001110010001","101110101111101111001100101101100","100000101011010100010110000011100","111111100001110011101011101100010"];
 async function shareJob(nom,r,rang,tot,lab,n,fmt){const msg=$("pvShMsg");msg.textContent="Préparation de l'image…";
   try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   const W=1080,H=fmt==="story"?1920:1080,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
@@ -558,7 +566,7 @@ async function shareJob(nom,r,rang,tot,lab,n,fmt){const msg=$("pvShMsg");msg.tex
   QRM.forEach((row,i)=>[...row].forEach((b,j)=>{if(b==="1")g.fillRect(qx+cell*(j+1),qy+cell*(i+1),Math.ceil(cell),Math.ceil(cell))}));
   g.fillStyle=CR;g.font=`500 ${st?58:48}px ${S}`;g.fillText("Et le vôtre ?",X,qy+qs*.42);g.fillStyle=MU;g.font=`400 ${st?32:28}px ${D}`;g.fillText("Découvrez votre résonance",X,qy+qs*.62);g.fillText("dagiga.github.io/aligne-beta",X,qy+qs*.8);
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));const file=new File([blob],"aligne-mon-metier.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Aligné·e",text:"Mon métier vu par mon profil, et le vôtre ? https://dagiga.github.io/aligne-beta/"});msg.textContent=""}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Aligné·e",text:"Mon métier vu par mon profil, et le vôtre ? "+lienPartage("partage")});msg.textContent=""}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent="Image téléchargée : vous pouvez la partager où vous voulez."}
   }catch(e){msg.textContent=e&&e.name==="AbortError"?"":"L'image n'a pas pu être créée sur cet appareil."}}
 function pvJobDraw(){const el=$("pvJobRes");if(!el)return;if(!pvJobSel||!pvState){el.innerHTML="";return}
@@ -632,6 +640,21 @@ $("but").addEventListener("change",syncMet);
 const LABS={"Étudiant ou en orientation":["Vos études ou votre domaine","Ce que vous étudiez, vos stages, vos activités"],"En recherche d'emploi":["Votre dernier métier ou fonction","Les tâches de votre dernier poste"],"En réflexion ou en reconversion":["Votre métier actuel ou le dernier","Vos tâches principales"]};
 const aimeUpd=()=>{$("aimeBox").hidden=!$("job").value.trim()||$("sit").value==="Étudiant ou en orientation"};$("job").addEventListener("input",aimeUpd);$("sit").addEventListener("change",aimeUpd);aimeUpd();
 $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier ou fonction actuelle","Vos tâches principales"];$("jobLab").textContent=l[0];$("tachesLab").textContent=l[1]});
+// Source de la visite et parrain (aucun cookie : gardés le temps de la visite seulement)
+const DEMANDE_URL=WEBHOOK_URL.replace("/aligne-beta","/aligne-demande");let VSRC="",VREF="";
+try{const q=new URLSearchParams(location.search),ss=sessionStorage;VSRC=(q.get("src")||ss.getItem("al_src")||"").replace(/[^a-z0-9-]/gi,"").slice(0,20).toLowerCase();VREF=(q.get("r")||ss.getItem("al_r")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12).toUpperCase();if(VSRC)ss.setItem("al_src",VSRC);if(VREF)ss.setItem("al_r",VREF)}catch(e){}
+if((VSRC||VREF)&&!new URLSearchParams(location.search).get("c")){const d=$("noCode");if(d)d.open=true}
+async function monRef(){const c=($("code").value||"").trim().toUpperCase();if(!/^(ALIGNE|ADMIN)-/.test(c))return "";try{const k="al_ref_"+c,v=sessionStorage.getItem(k);if(v!==null)return v;const r=await fetch(DEMANDE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"ref",code:c})});const j=await r.json();sessionStorage.setItem(k,j.ref||"");return j.ref||""}catch(e){return ""}}
+let MONREF="";const majRef=()=>monRef().then(r=>{MONREF=r}).catch(()=>{});
+const lienPartage=src=>"https://dagiga.github.io/aligne-beta/?src="+src+(MONREF?"&r="+MONREF:"");
+$("code").addEventListener("change",majRef);setTimeout(majRef,0);
+$("ncGo")&&$("ncGo").addEventListener("click",async()=>{const m=$("ncMsg"),pr=$("ncPrenom").value.trim(),em=$("ncEmail").value.trim();m.className="msg";
+  if(!pr){m.className="msg err";m.textContent="Indiquez votre prénom.";return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent="Votre adresse email n'est pas valide.";return}
+  if(!$("ncAccord").checked){m.className="msg err";m.textContent="Cochez la case pour recevoir votre accès par email.";return}
+  $("ncGo").disabled=true;m.textContent="Envoi de votre demande…";
+  try{const r=await fetch(DEMANDE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"demande",prenom:pr,email:em,accord:true,src:VSRC||"site",r:VREF,site:$("site").value})});let j={};try{j=await r.json()}catch(_){}
+    if(r.ok&&j.ok){m.textContent=j.message||"C'est parti ! Votre accès arrive par email.";$("ncGo").hidden=true;return}m.className="msg err";m.textContent=j.error||"La demande n'a pas abouti. Réessayez dans un moment."}
+  catch(e){m.className="msg err";m.textContent="Le service est momentanément injoignable. Réessayez dans un moment."}$("ncGo").disabled=false});
 {const q=new URLSearchParams(location.search);if(q.get("c"))$("code").value=q.get("c").toUpperCase();if(q.get("t")==="profil")document.querySelector("input[name=type][value=profil]").checked=true}
 
 for(const r of document.querySelectorAll("input[name=type]"))r.addEventListener("change",sync);sync();
@@ -646,7 +669,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!p){m.textContent="Date de naissance attendue au format JJ/MM/AAAA.";$("date").focus();return}
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
-  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,
+  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,src:VSRC,r:VREF,
     sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},...[2,3].map(n=>({metier:$("exm"+n).value.trim(),complement:!!$("job").value.trim(),raisons:exr[n].slice()}))].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
