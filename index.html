@@ -159,7 +159,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .mchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.mchips:empty{display:none}
 .mchip{display:inline-flex;align-items:center;gap:6px;background:var(--alt);color:var(--head);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font-size:14px}
 .mchip button{border:0;background:transparent;color:var(--head);font-size:18px;line-height:1;cursor:pointer;padding:0 4px;min-height:0;width:auto}
-.mpw{position:relative}.msug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(28,20,16,.12);max-height:320px;overflow:auto;padding:4px}
+.mpw{position:relative}.exst{margin:6px 0 0;font-size:13px;color:var(--mute)}.exst.ok{color:var(--okT)}.msug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(28,20,16,.12);max-height:320px;overflow:auto;padding:4px}
 .msug div{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}.msug div small{display:block;color:var(--mute);font-size:12px}.msug div.on,.msug div:hover{background:var(--alt)}
 .mdom{margin-top:10px}.exadd>summary{display:inline-block;margin-top:6px;padding:8px 14px;border:1px dashed var(--accT);border-radius:999px;font-size:14px;list-style:none}.exadd>summary::-webkit-details-marker{display:none}.exadd[open]>summary{border-style:solid;margin-bottom:8px}.mdom summary{cursor:pointer;font-size:14px;color:var(--accT)}.mpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mpills:empty{display:none}
 .mpills button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}.mpills button.on{background:var(--head);color:#FFFDF8;border-color:var(--head)}
@@ -689,6 +689,31 @@ for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("clic
 const upsell=(code,pro)=>pro?`<div class="upsell"><strong style="color:var(--head)">Et pour aller plus profond ?</strong> Le portrait intérieur éclaire l’essentiel de qui vous êtes, au-delà du travail : votre façon de penser, d’aimer, d’agir et d’évoluer.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=profil#commande">Demander aussi mon portrait intérieur</a></div></div>`:`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait professionnel applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait professionnel</a></div></div>`;
 const offrir=code=>`<p class="hint" style="margin-top:14px">Envie de faire découvrir Aligné·e ? <a href="offrir.html?c=${encodeURIComponent(code)}">Invitez vos proches ou offrez-leur un portrait</a>, sans rien prendre sur votre crédit.</p>`;
 let busy=false;
+// ===== Suggestions pour le métier actuel et les activités exercées (1.23, 10/12/2026) : saisie libre, suggestions du catalogue, et ce que le portrait en fera =====
+const MOTS_VS=new Set(["de","du","des","en","et","la","le","les","d","l","a","au","aux","pour","dans","un","une","niveau"]);
+const motsS=t=>norm(t).replace(/[()',.\/-]/g," ").split(/\s+/).filter(w=>w&&!MOTS_VS.has(w)&&!/^\d+$/.test(w));
+function trouveExact(job){const q=norm(String(job||"").trim());if(!q)return null;if(VEC[q])return VEC[q];
+  for(const k in VEC){const parts=k.split(/\s*[,/]\s*/).map(x=>x.replace(/\(.*?\)/g,"").trim());if(parts.some(p=>p===q||p.startsWith(q+" ")||(q.length>=5&&p.startsWith(q))))return VEC[k]}return null}
+function trouveSouple(q){const m=trouveExact(q);if(m)return m;const Q=motsS(q);if(!Q.length)return null;let best=null,bs=0;   // même règle que le serveur (engine_allege.js)
+  for(const k in VEC){const W=motsS(VEC[k].nom),hit=Q.filter(w=>W.some(x=>x===w||(w.length>=4&&x.startsWith(w))||(x.length>=4&&w.startsWith(x)))).length;if(hit<Math.min(2,Q.length)||hit/Q.length<.6)continue;const sc=hit/Q.length+hit/W.length/10;if(sc>bs){bs=sc;best=VEC[k]}}return best}
+function exSug(id){const inp=$(id);if(!inp)return;const wrap=document.createElement("div");wrap.className="mpw";inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const sug=document.createElement("div");sug.className="msug";sug.setAttribute("role","listbox");sug.hidden=true;wrap.appendChild(sug);
+  const st=document.createElement("p");st.className="hint exst";st.setAttribute("aria-live","polite");wrap.insertAdjacentElement("afterend",st);
+  inp.setAttribute("role","combobox");inp.setAttribute("aria-expanded","false");let hi=-1;
+  const close=()=>{sug.hidden=true;inp.setAttribute("aria-expanded","false");hi=-1};
+  const statut=()=>{const v=inp.value.trim();if(v.length<3){st.textContent="";return}const m=trouveSouple(v);
+    st.textContent=m?(norm(m.nom)===norm(v)||trouveExact(v)?`✓ Reconnu : ${m.nom}. Votre portrait montrera sa fleur et son rang.`:`✓ Rapproché de « ${m.nom} » pour la fleur et le rang ; votre intitulé est gardé pour l'analyse.`)
+      :"Pas dans notre liste : votre portrait analysera ce métier, sans fleur ni rang. Si une suggestion s'en approche, choisissez-la.";st.classList.toggle("ok",!!m)};
+  const show=()=>{let L=jobFind(inp.value);if(!L.length){const w=motsS(inp.value).filter(x=>x.length>=4).sort((a,b)=>b.length-a.length);for(const x of w.flatMap(x=>[x,x.slice(0,Math.max(4,x.length-2))])){L=jobFind(x);if(L.length)break}}if(!L.length||L.some(x=>x.k===norm(inp.value.trim()))){close();return}
+    sug.innerHTML=L.slice(0,6).map(x=>`<div role="option" data-n="${esc(x.n)}">${esc(x.n)}<small>${esc(x.g)}</small></div>`).join("");sug.hidden=false;inp.setAttribute("aria-expanded","true");hi=-1};
+  const pick=n=>{inp.value=n;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));close();statut()};
+  inp.addEventListener("input",()=>{show();statut()});inp.addEventListener("focus",show);inp.addEventListener("blur",()=>setTimeout(close,150));
+  sug.addEventListener("mousedown",e=>{const d=e.target.closest("[data-n]");if(d){e.preventDefault();pick(d.dataset.n)}});
+  inp.addEventListener("keydown",e=>{const el=[...sug.children];if(sug.hidden||!el.length)return;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();hi=(hi+(e.key==="ArrowDown"?1:-1)+el.length)%el.length;el.forEach((x,i)=>x.classList.toggle("on",i===hi))}
+    else if(e.key==="Enter"&&hi>=0){e.preventDefault();e.stopPropagation();pick(el[hi].dataset.n)}else if(e.key==="Escape")close()});
+  statut()}
+["job","exm2","exm3"].forEach(exSug);
 // ===== Formulaire en 3 étapes (1.22, 09/12/2026) : mêmes champs, affichés par étape =====
 const selPills=(sid,bid)=>{const sl=$(sid),bx=$(bid);if(!sl||!bx)return;bx.innerHTML=[...sl.options].filter(o=>o.value).map(o=>`<button type="button" data-v="${esc(o.value)}">${esc(o.textContent)}</button>`).join("");
   const sync=()=>bx.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===sl.value));
