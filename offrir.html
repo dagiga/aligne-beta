@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aligné·e · offrir un portrait</title>
+<title>Aligné·e · offrir ou inviter</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Offrez à un proche ses portraits Aligné·e : le portrait professionnel et le portrait intérieur, rédigés à partir de sa date de naissance. Réservé aux bêta-testeurs.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aligné·e">
-<meta property="og:title" content="Aligné·e · offrir un portrait à un proche">
+<meta property="og:title" content="Aligné·e · offrir ou inviter">
 <meta property="og:description" content="Offrez à un proche ses portraits Aligné·e : le portrait professionnel et le portrait intérieur, rédigés à partir de sa date de naissance. Réservé aux bêta-testeurs.">
 <meta property="og:url" content="https://dagiga.github.io/aligne-beta/offrir.html">
 <meta property="og:image" content="https://dagiga.github.io/aligne-beta/og.jpg">
@@ -134,6 +134,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pick .card::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--acc);justify-self:end;margin-bottom:-26px}
 .pick input:checked+.card::before{background:var(--terre);border-color:var(--terre);box-shadow:inset 0 0 0 4px var(--paper)}
 .hint{margin:-2px 0 0;font-size:13px;color:var(--mute)}
+.invband{background:var(--alt);border-bottom:1px solid var(--hair)}.invband .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px;font-weight:400;color:var(--head)}.invband .btn{min-height:40px}
 .exb{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--cta);color:var(--ink);border-radius:999px;padding:2px 10px;font:500 12px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
@@ -188,6 +189,9 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .scale.n11 span{min-width:38px;padding:0 6px}
 .ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
 .hide{display:none!important}
+.invs{margin-top:26px;display:grid;gap:10px}
+.invc{background:var(--paper);border:1px solid var(--hair);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.ibtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -198,7 +202,25 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
 <main class="av">
   <p class="eyebrow">Réservé aux bêta-testeurs</p>
-  <h1>Offrir un portrait à un proche</h1>
+  <h1>Offrir ou inviter</h1>
+  <p class="lead">Deux façons de faire découvrir Aligné·e : partager votre <strong>lien d'invitation</strong>, ou <strong>offrir un portrait</strong> à un proche avec une carte à votre nom.</p>
+
+  <section class="invs" id="inviter">
+    <h2>Inviter vos proches</h2>
+    <p style="margin:0;color:var(--soft)">Votre lien mène à une page qui présente Aligné·e. Chaque personne qui l'utilise reçoit son propre accès gratuit (2 portraits), sans rien prendre sur votre crédit. Le lien ne contient ni votre nom ni votre code.</p>
+    <div class="invc">
+      <label for="icode">Votre code bêta<input id="icode" autocomplete="off" placeholder="ALIGNE-XXXX-XXXX"></label>
+      <label class="chk"><input type="checkbox" id="ivis"><span>Afficher mon prénom sur la page d'invitation (« Marie vous invite… »). Sinon : « Une personne qui a reçu son portrait vous invite… ».</span></label>
+      <button class="btn" id="igo" type="button">Obtenir mon lien</button>
+      <p class="msg" id="imsg" role="status"></p>
+      <div class="hide" id="ires">
+        <input id="ilien" readonly aria-label="Votre lien d'invitation">
+        <div class="ibtn"><button class="btn" id="icopy" type="button">Copier le lien</button><button class="btn ghost" id="ishare" type="button">Partager</button><a class="btn ghost" id="iwa" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:34px">Offrir un portrait à un proche</h2>
   <p class="lead">La personne reçoit par email une carte à votre nom, avec son propre code : elle pourra demander son <strong>portrait professionnel</strong> et son <strong>portrait intérieur</strong>. Ce cadeau ne prend rien sur votre crédit. Pendant la bêta, chaque code peut offrir jusqu'à 3 cadeaux.</p>
 
   <form id="f" novalidate>
@@ -223,10 +245,29 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 
 <script>
 const WEBHOOK_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-cadeau";
+const DEMANDE_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-demande";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const qs = new URLSearchParams(location.search);
-if (qs.get("c")) $("code").value = qs.get("c").toUpperCase();
+if (qs.get("c")) { $("code").value = qs.get("c").toUpperCase(); $("icode").value = qs.get("c").toUpperCase(); }
+// Lien d'invitation personnel : identifiant anonyme calculé par le serveur à partir du code
+const TXT = "Je t'invite à découvrir Aligné·e, un portrait de numérologie sur ton profil au travail et ta nature profonde. C'est gratuit pendant la bêta : ";
+$("igo").addEventListener("click", async () => {
+  const m = $("imsg"), code = $("icode").value.trim().toUpperCase(); m.className = "msg";
+  if (!code) { m.className = "msg err"; m.textContent = "Indiquez votre code bêta."; $("icode").focus(); return; }
+  $("igo").disabled = true; m.textContent = "Création de votre lien…";
+  try {
+    const r = await fetch(DEMANDE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lien", code, prenomVisible: $("ivis").checked }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok || !j.ref) throw new Error(j.error || "Le lien n'a pas pu être créé. Réessayez dans un instant.");
+    const lien = "https://dagiga.github.io/aligne-beta/invitation.html?src=invitation&r=" + j.ref;
+    $("ilien").value = lien; $("iwa").href = "https://wa.me/?text=" + encodeURIComponent(TXT + lien);
+    $("ires").classList.remove("hide"); m.textContent = j.prenom ? `Votre prénom (${j.prenom}) apparaîtra sur la page d'invitation.` : "La page d'invitation n'affichera pas votre prénom.";
+  } catch (x) { m.className = "msg err"; m.textContent = x.message === "Failed to fetch" ? "Connexion impossible. Vérifiez votre connexion et réessayez." : x.message; }
+  $("igo").disabled = false;
+});
+$("icopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ilien").value); $("icopy").textContent = "Lien copié"; } catch (e) { $("ilien").select(); } });
+$("ishare").addEventListener("click", async () => { const l = $("ilien").value; if (navigator.share) { try { await navigator.share({ title: "Aligné·e", text: TXT, url: l }); } catch (e) {} } else { try { await navigator.clipboard.writeText(TXT + l); $("ishare").textContent = "Texte copié"; } catch (e) {} } });
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); const msg = $("msg"); msg.className = "msg";
   const err = (t, el) => { msg.textContent = t; msg.classList.add("err"); if (el) el.focus(); };

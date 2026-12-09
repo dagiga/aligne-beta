@@ -133,6 +133,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pick .card::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--acc);justify-self:end;margin-bottom:-26px}
 .pick input:checked+.card::before{background:var(--terre);border-color:var(--terre);box-shadow:inset 0 0 0 4px var(--paper)}
 .hint{margin:-2px 0 0;font-size:13px;color:var(--mute)}
+.invband{background:var(--alt);border-bottom:1px solid var(--hair)}.invband .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px;font-weight:400;color:var(--head)}.invband .btn{min-height:40px}
 .exb{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--cta);color:var(--ink);border-radius:999px;padding:2px 10px;font:500 12px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .pvb{flex:none;background:var(--cta);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 12.5px "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
@@ -180,12 +181,13 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   <nav aria-label="Menu" id="menuNav">
     <span class="mgrp">Découvrir</span>
     <a href="#essai">Aperçu gratuit</a><a href="#offres">Les offres</a><a href="#contenu">Voir un exemple</a>
-    <details class="mcode" id="mcode"><summary>Avec votre code</summary><div class="mdrop"><a href="explorer.html">Explorateur de métiers</a><a href="offrir.html">Offrir un portrait</a><a href="avis.html">Donner mon avis</a></div></details>
+    <details class="mcode" id="mcode"><summary>Avec votre code</summary><div class="mdrop"><a href="explorer.html">Explorateur de métiers</a><a href="offrir.html">Offrir ou inviter</a><a href="avis.html">Donner mon avis</a></div></details>
     <a class="btn mcta" href="#commande">Demander mon portrait</a>
   </nav>
   <button type="button" class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menuNav">☰ Menu</button>
   <a class="btn" href="#commande">Demander mon portrait</a>
 </div></header>
+<div class="invband" id="invBand" hidden><div class="wrap"><span>Vous découvrez Aligné·e grâce à une invitation ?</span><a class="btn lienInvit" href="invitation.html">Recevoir mon accès gratuit</a></div></div>
 
 <main>
 <section class="wrap hero" id="essai">
@@ -244,14 +246,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         <label for="code">Code bêta<input id="code" type="text" autocomplete="off" placeholder="ALIGNE-XXXX-XXXX" required></label>
         <label for="email">Votre email<input id="email" type="email" autocomplete="email" placeholder="prenom@exemple.be" required></label>
       </div>
-      <details class="nocode" id="noCode"><summary>Pas encore de code ? Recevez votre accès gratuit</summary>
-        <p class="hint" style="margin:6px 0 10px">Pendant la bêta, l'accès est gratuit : indiquez votre prénom et votre email, votre code arrive par email dans quelques minutes.</p>
-        <div class="two"><label for="ncPrenom">Prénom<input id="ncPrenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
-        <label for="ncEmail">Email<input id="ncEmail" type="email" autocomplete="email" placeholder="prenom@exemple.be"></label></div>
-        <label class="chk" style="margin-top:8px"><input type="checkbox" id="ncAccord"> J'accepte de recevoir mon accès par email. Mon adresse ne servira qu'à mes portraits Aligné·e.</label>
-        <button type="button" class="btn ghost" id="ncGo" style="margin-top:10px">Recevoir mon accès</button>
-        <p class="msg" id="ncMsg" role="status" style="margin-top:8px"></p>
-      </details>
+      <p class="hint" style="margin:8px 0 0">Pas encore de code ? <a class="lienInvit" href="invitation.html">Recevez votre accès gratuit</a></p>
       <div class="two">
         <label for="prenom">Prénom (facultatif)<input id="prenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
         <label for="date">Date de naissance<input id="date" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" required></label>
@@ -398,7 +393,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 </main>
 
-<footer><div class="wrap">Aligné·e · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir un portrait</a></div></footer>
+<footer><div class="wrap">Aligné·e · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir ou inviter</a></div></footer>
 
 <script>
 (function(){const b=document.getElementById("menuBtn"),n=document.getElementById("menuNav");if(!b||!n)return;
@@ -643,10 +638,11 @@ $("sit").addEventListener("change",()=>{const l=LABS[$("sit").value]||["Métier 
 // Source de la visite et parrain (aucun cookie : gardés le temps de la visite seulement)
 const DEMANDE_URL=WEBHOOK_URL.replace("/aligne-beta","/aligne-demande");let VSRC="",VREF="";
 try{const q=new URLSearchParams(location.search),ss=sessionStorage;VSRC=(q.get("src")||ss.getItem("al_src")||"").replace(/[^a-z0-9-]/gi,"").slice(0,20).toLowerCase();VREF=(q.get("r")||ss.getItem("al_r")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12).toUpperCase();if(VSRC)ss.setItem("al_src",VSRC);if(VREF)ss.setItem("al_r",VREF)}catch(e){}
-if((VSRC||VREF)&&!new URLSearchParams(location.search).get("c")){const d=$("noCode");if(d)d.open=true}
+{const p=new URLSearchParams();if(VSRC)p.set("src",VSRC);if(VREF)p.set("r",VREF);const h="invitation.html"+(p.toString()?"?"+p:"");document.querySelectorAll(".lienInvit").forEach(a=>a.href=h);
+ if((VSRC||VREF)&&!new URLSearchParams(location.search).get("c")){const bd=$("invBand");if(bd)bd.hidden=false}}
 async function monRef(){const c=($("code").value||"").trim().toUpperCase();if(!/^(ALIGNE|ADMIN)-/.test(c))return "";try{const k="al_ref_"+c,v=sessionStorage.getItem(k);if(v!==null)return v;const r=await fetch(DEMANDE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"ref",code:c})});const j=await r.json();sessionStorage.setItem(k,j.ref||"");return j.ref||""}catch(e){return ""}}
 let MONREF="";const majRef=()=>monRef().then(r=>{MONREF=r}).catch(()=>{});
-const lienPartage=src=>"https://dagiga.github.io/aligne-beta/?src="+src+(MONREF?"&r="+MONREF:"");
+const lienPartage=src=>"https://dagiga.github.io/aligne-beta/invitation.html?src="+src+(MONREF?"&r="+MONREF:"");
 $("code").addEventListener("change",majRef);setTimeout(majRef,0);
 $("ncGo")&&$("ncGo").addEventListener("click",async()=>{const m=$("ncMsg"),pr=$("ncPrenom").value.trim(),em=$("ncEmail").value.trim();m.className="msg";
   if(!pr){m.className="msg err";m.textContent="Indiquez votre prénom.";return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent="Votre adresse email n'est pas valide.";return}
@@ -660,7 +656,7 @@ $("ncGo")&&$("ncGo").addEventListener("click",async()=>{const m=$("ncMsg"),pr=$(
 for(const r of document.querySelectorAll("input[name=type]"))r.addEventListener("change",sync);sync();
 for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("click",()=>{document.querySelector(`input[name=type][value=${b.dataset.pick}]`).checked=true;sync();$("commande").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("code").focus({preventScroll:true}),400)});
 const upsell=(code,pro)=>pro?`<div class="upsell"><strong style="color:var(--head)">Et pour aller plus profond ?</strong> Le portrait intérieur éclaire l’essentiel de qui vous êtes, au-delà du travail : votre façon de penser, d’aimer, d’agir et d’évoluer.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=profil#commande">Demander aussi mon portrait intérieur</a></div></div>`:`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait professionnel applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait professionnel</a></div></div>`;
-const offrir=code=>`<p class="hint" style="margin-top:14px">Envie de faire découvrir Aligné·e ? <a href="offrir.html?c=${encodeURIComponent(code)}">Offrez un portrait à un proche</a> : il recevra une carte à votre nom, sans rien prendre sur votre crédit.</p>`;
+const offrir=code=>`<p class="hint" style="margin-top:14px">Envie de faire découvrir Aligné·e ? <a href="offrir.html?c=${encodeURIComponent(code)}">Invitez vos proches ou offrez-leur un portrait</a>, sans rien prendre sur votre crédit.</p>`;
 let busy=false;
 $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("msg");m.className="msg err";
   const p=parseDate($("date").value),email=$("email").value.trim();
