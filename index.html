@@ -121,6 +121,14 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 [hidden]{display:none!important}
 .step{display:flex;align-items:center;gap:10px;margin:4px 0 -4px;font:500 15px "DM Sans",sans-serif;color:var(--head)}
 .step i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--terre);color:#FFFDF8;display:grid;place-items:center;font-size:14px}
+.wpg{display:grid;gap:6px;margin-bottom:6px}.wpgt{font-size:13.5px;color:var(--mute)}.wpgt b{color:var(--head);font-weight:500}.wbar{height:6px;border-radius:9px;background:var(--alt);overflow:hidden}.wbar i{display:block;height:100%;width:33.4%;background:var(--cta);border-radius:9px;transition:width .3s}
+.wstep{display:grid;gap:12px}.wstep[hidden]{display:none}.wnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.wbk{white-space:nowrap;flex:none;background:none;border:0;color:var(--mute);font:400 15px "DM Sans",sans-serif;cursor:pointer;padding:8px 0;min-height:0;width:auto}
+.wopt{margin:12px 0 0;font-weight:500;color:var(--head);font-size:15px}.wopt span{font-weight:300;color:var(--mute)}
+.wfold{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}.wfold>summary{cursor:pointer;list-style:none;color:var(--head);font-size:15px;display:grid}.wfold>summary::-webkit-details-marker{display:none}.wfold>summary small{color:var(--mute);font-size:12.5px}.wfold[open]>summary{margin-bottom:10px}.wfold fieldset{margin:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wap{background:var(--terre);color:#FFFDF8;border-radius:16px;padding:14px 16px;font-size:14.5px}.wap p{margin:0}.wap .t{color:#E8C9A0;font-size:13px;margin-bottom:6px}.wap .r{display:flex;gap:12px;align-items:center}.wap svg{background:#FFFDF8;border-radius:12px;padding:4px}.wap small{display:block;color:#E8C9A0;font-size:12px;margin-top:6px}
+.wrec{background:var(--alt);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--soft)}.wrec:empty{display:none}.wrec button{background:none;border:0;padding:0;min-height:0;width:auto;color:var(--head);text-decoration:underline;cursor:pointer;font:inherit}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pick label{display:block;cursor:pointer}
 .pick input{position:absolute;opacity:0;pointer-events:none;width:1px;min-height:0}
@@ -234,26 +242,23 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   <h2>Demander mon portrait</h2>
   <div class="order">
     <form id="orderForm" novalidate>
-      <p class="step"><i>1</i>Choisissez votre portrait</p>
+      <div class="wpg"><div class="wpgt"><b id="wN">Étape 1 sur 3</b> · <span id="wLab">environ 3 minutes en tout</span></div><div class="wbar"><i id="wBar"></i></div></div>
+      <div class="wstep" id="ws1">
+      <p class="step">Quel portrait souhaitez-vous ?</p>
       <div class="pick" role="radiogroup" aria-label="Type de portrait">
-        <label><input type="radio" name="type" value="pro" checked><span class="card"><b>Portrait professionnel</b><em>Moi au travail : mes métiers les plus alignés, mon poste actuel analysé et un plan d'action.</em><small>Quelques questions sur votre travail à l'étape 3</small></span></label>
+        <label><input type="radio" name="type" value="pro" checked><span class="card"><b>Portrait professionnel</b><em>Moi au travail : mes métiers les plus alignés, mon poste actuel analysé et un plan d'action.</em><small>Quelques questions sur votre travail à l'étape 2</small></span></label>
         <label><input type="radio" name="type" value="profil"><span class="card"><b>Portrait intérieur</b><em>L'essentiel de qui je suis : ma façon de penser, ce qui me motive, comment j'agis et vers quoi j'évolue.</em><small>Seule la date de naissance est nécessaire</small></span></label>
       </div>
       <p class="hint">Les deux portraits sont complémentaires : vous pouvez demander l'un puis l'autre avec le même code.</p>
-
-      <p class="step"><i>2</i>Vos informations</p>
-      <div class="two">
-        <label for="code">Code bêta<input id="code" type="text" autocomplete="off" placeholder="ALIGNE-XXXX-XXXX" required></label>
-        <label for="email">Votre email<input id="email" type="email" autocomplete="email" placeholder="prenom@exemple.be" required></label>
+      <label for="date" style="margin-top:16px">Votre date de naissance<input id="date" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" autocomplete="bday" required></label>
+      <div class="wap" id="wAp" hidden></div>
+      <p class="msg err" id="w1msg" role="alert"></p>
+      <div class="wnav"><span></span><button type="button" class="btn" id="wNext1">Continuer</button></div>
       </div>
-      <p class="hint" style="margin:8px 0 0">Pas encore de code ? <a class="lienInvit" href="invitation.html">Recevez votre accès gratuit</a></p>
-      <div class="two">
-        <label for="prenom">Prénom (facultatif)<input id="prenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
-        <label for="date">Date de naissance<input id="date" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" required></label>
-      </div>
+      <div class="wstep" id="ws2" hidden>
 
       <div id="intBox">
-        <p class="step"><i>3</i>Pour un portrait plus proche de vous</p>
+        <p class="step">Votre moment</p>
         <p class="hint" style="margin:8px 0 12px">Tout est facultatif. N'indiquez ni nom de famille, ni information de santé.</p>
         <fieldset>
           <legend>Où en êtes-vous en ce moment ?</legend>
@@ -262,22 +267,25 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
         <fieldset style="margin-top:14px">
           <legend>Ce que vous aimeriez éclairer <small style="font-weight:400">(2 au plus)</small></legend>
           <div class="mpills" id="ptThemes"></div>
-          <label for="ptQuestion" style="margin-top:12px">Et, si vous le souhaitez : qu'aimeriez-vous apprendre de vous ?<input id="ptQuestion" type="text" maxlength="200" placeholder="Par exemple : pourquoi je doute autant avant de me lancer"></label>
+
         </fieldset>
-        <fieldset style="margin-top:14px">
-          <legend>Un trait sur lequel vous avez déjà beaucoup travaillé</legend>
+        <p class="wopt">Pour affiner <span>(facultatif)</span></p>
+        <details class="wfold"><summary>+ Une question sur vous<small>en une phrase</small></summary>          <label for="ptQuestion">Et, si vous le souhaitez : qu'aimeriez-vous apprendre de vous ?<input id="ptQuestion" type="text" maxlength="200" placeholder="Par exemple : pourquoi je doute autant avant de me lancer"></label></details>
+        <details class="wfold"><summary>+ Un trait déjà beaucoup travaillé<small>le portrait en tiendra compte</small></summary>
+        <fieldset>
+          <legend class="vh">Un trait sur lequel vous avez déjà beaucoup travaillé</legend>
           <label for="ptTravail" style="margin:0"><span class="hint" style="display:block;margin-bottom:6px">Le portrait en tiendra compte au lieu de vous le présenter comme un défi actuel.</span><input id="ptTravail" type="text" maxlength="200" placeholder="Par exemple : j'avais du mal avec le changement, je l'accueille mieux aujourd'hui"></label>
-        </fieldset>
+        </fieldset></details>
       </div>
       <div id="proBox" hidden>
-        <p class="step"><i>3</i>Votre travail</p>
-        <p class="hint" style="margin:8px 0 12px">Tout est facultatif, mais plus vous êtes précis, plus le portrait professionnel parlera de votre réalité. N'indiquez ni nom de famille, ni nom d'employeur, ni information de santé.</p>
+        <p class="step">Votre situation</p>
+        <p class="hint" style="margin:8px 0 12px">Tout est facultatif, mais plus vos réponses sont précises, plus le portrait parlera de votre réalité. N'indiquez ni nom de famille, ni nom d'employeur, ni information de santé.</p>
         <fieldset>
           <legend>Où en êtes-vous ?</legend>
-          <label for="sit">Votre situation<select id="sit"><option value="">Non précisée</option><option>En poste</option><option>En réflexion ou en reconversion</option><option>En recherche d'emploi</option><option>Indépendant ou en création d'activité</option><option>Étudiant ou en orientation</option></select></label>
+          <div class="mpills" id="sitPills"></div><label for="sit" class="vh">Votre situation<select id="sit"><option value="">Non précisée</option><option>En poste</option><option>En réflexion ou en reconversion</option><option>En recherche d'emploi</option><option>Indépendant ou en création d'activité</option><option>Étudiant ou en orientation</option></select></label>
           <div class="two">
             <label for="job"><span id="jobLab">Métier ou fonction actuelle</span><input id="job" type="text" maxlength="80" placeholder="Ex. : comptable"></label>
-            <label for="secteur">Secteur et type de structure<input id="secteur" type="text" maxlength="150" placeholder="Ex. : PME de 20 personnes, bureau"></label>
+
           </div>
           <div id="aimeBox" hidden>
             <p class="hint" style="margin:10px 0 0"><strong>Vous aimez ce métier ?</strong> Dites ce qui vous y plaît (2 au plus) : votre portrait ne le classera pas, il montrera ce qu'il nourrit déjà en vous et comment nourrir le reste.</p>
@@ -291,12 +299,14 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           </details>
         </fieldset>
         <fieldset style="margin-top:14px">
-          <legend>Votre question</legend>
-          <label for="but">Ce que vous attendez de ce portrait<select id="but"><option value="">Non précisé</option><option>Mieux vivre mon poste actuel</option><option>Évoluer dans mon métier</option><option>Changer de métier</option><option>Créer ou développer mon activité</option><option>Choisir des études ou une orientation</option></select></label>
-          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="Ex. : j'hésite entre me spécialiser et changer de voie…"></textarea></label>
+          <legend>Qu'attendez-vous de ce portrait ?</legend>
+          <div class="mpills" id="butPills"></div><label for="but" class="vh">Ce que vous attendez de ce portrait<select id="but"><option value="">Non précisé</option><option>Mieux vivre mon poste actuel</option><option>Évoluer dans mon métier</option><option>Changer de métier</option><option>Créer ou développer mon activité</option><option>Choisir des études ou une orientation</option></select></label>
+
         </fieldset>
-        <fieldset style="margin-top:14px" id="metBox">
-          <legend>Avez-vous des métiers en tête ?</legend>
+        <p class="wopt">Pour affiner <span>(facultatif)</span></p>
+        <details class="wfold" id="fMet"><summary>+ Des métiers en tête ?<small>jusqu'à 3, avec une fiche détaillée pour chacun</small></summary>
+        <fieldset id="metBox">
+          <legend class="vh">Avez-vous des métiers en tête ?</legend>
           <p class="hint" style="margin:0 0 10px">Choisissez-en jusqu'à 3, en tapant quelques lettres ou en parcourant les domaines : chacun recevra une <strong>fiche détaillée</strong> (rang parmi tous les métiers, 4 axes, ce qui vous y nourrit, ce qui peut vous user). <span id="metNudge" hidden>C'est particulièrement utile pour une reconversion ou une orientation.</span></p>
           <div id="metPick">
             <div id="metChips" class="mchips"></div>
@@ -306,7 +316,9 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           </div>
           <p class="hint" style="margin:10px 0 0">Pas d'idée précise ? Laissez vide : le portrait vous proposera vos 10 métiers les plus alignés.</p>
         </fieldset>
-        <fieldset style="margin-top:14px">
+        </details>
+        <details class="wfold" id="fUniv"><summary>+ Des univers qui vous attirent ou non<small>pour orienter vos pistes de métiers</small></summary>
+        <fieldset>
           <legend>Des univers qui vous attirent ?</legend>
           <p class="hint" style="margin:0 0 4px">Facultatif, 3 au plus. Vos pistes viendront d'abord de ces univers ; six métiers « à découvrir » resteront pris ailleurs, pour ouvrir le regard.</p>
           <div id="uvPills" class="mpills"></div>
@@ -316,20 +328,38 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
           <p class="hint" style="margin:0 0 4px">Facultatif. Touchez les domaines à écarter : ils ne figureront pas dans vos métiers les plus alignés.</p>
           <div id="exPills" class="mpills"></div>
         </fieldset>
-        <fieldset style="margin-top:14px">
+        </details>
+        <details class="wfold" id="fQuot"><summary>+ Votre quotidien au travail<small>secteur, tâches, ce qui plaît, ce qui pèse</small></summary>
+        <fieldset>
           <legend>Votre quotidien</legend>
+          <label for="secteur">Secteur et type de structure<input id="secteur" type="text" maxlength="150" placeholder="Ex. : PME de 20 personnes, bureau"></label>
           <label for="taches"><span id="tachesLab">Vos tâches principales</span><textarea id="taches" rows="2" maxlength="250" placeholder="Ex. : clôtures mensuelles, échanges avec les clients, encodage…"></textarea></label>
           <div class="two">
             <label for="plait">Ce qui vous plaît<textarea id="plait" rows="2" maxlength="200" placeholder="Ex. : la rigueur, l'entraide dans l'équipe…"></textarea></label>
             <label for="pese">Ce qui vous pèse<textarea id="pese" rows="2" maxlength="200" placeholder="Ex. : la pression des échéances…"></textarea></label>
           </div>
         </fieldset>
+        </details>
+        <details class="wfold"><summary>+ Une précision, une piste ou une hésitation<small>en une ou deux phrases</small></summary>          <label for="precision">Une précision, une piste ou une hésitation<textarea id="precision" rows="2" maxlength="250" placeholder="Ex. : j'hésite entre me spécialiser et changer de voie…"></textarea></label></details>
       </div>
+      <div class="wnav"><button type="button" class="wbk" data-back="1">← Retour</button><button type="button" class="btn" id="wNext2">Continuer</button></div>
+      </div>
+      <div class="wstep" id="ws3" hidden>
+      <p class="step">Où recevoir votre portrait ?</p>
+      <div class="two">
+        <label for="code">Code bêta<input id="code" type="text" autocomplete="off" placeholder="ALIGNE-XXXX-XXXX" required></label>
+        <label for="email">Votre email<input id="email" type="email" autocomplete="email" placeholder="prenom@exemple.be" required></label>
+      </div>
+      <p class="hint" style="margin:8px 0 0">Pas encore de code ? <a class="lienInvit" href="invitation.html">Recevez votre accès gratuit</a></p>
+      <label for="prenom" style="margin-top:12px">Prénom (facultatif)<input id="prenom" type="text" autocomplete="given-name" placeholder="Marie"></label>
+
       <div class="hp" aria-hidden="true"><label for="site">Site<input id="site" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="chk" for="consent"><input type="checkbox" id="consent"><span>J'accepte que ma date de naissance et, si je les indique, mon prénom et les informations sur mon travail soient utilisés pour rédiger mon portrait, comme décrit dans la <a href="#confidentialite">notice de confidentialité</a>. Il s'agit de mon propre profil, ou la personne concernée est d'accord.</span></label>
       <label class="chk" for="aware"><input type="checkbox" id="aware"><span>J'ai compris qu'Aligné·e est un outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée.</span></label>
+      <div class="wrec" id="wRec"></div>
       <p class="msg" id="msg" role="alert"></p>
-      <div><button class="btn" type="submit" id="send">Recevoir mon portrait par email</button></div>
+      <div class="wnav"><button type="button" class="wbk" data-back="2">← Retour</button><button class="btn" type="submit" id="send">Recevoir mon portrait par email</button></div>
+      </div>
     </form>
     <aside>
       <h3 style="font-size:24px">Ce qui se passe ensuite</h3>
@@ -659,6 +689,36 @@ for(const b of document.querySelectorAll("[data-pick]"))b.addEventListener("clic
 const upsell=(code,pro)=>pro?`<div class="upsell"><strong style="color:var(--head)">Et pour aller plus profond ?</strong> Le portrait intérieur éclaire l’essentiel de qui vous êtes, au-delà du travail : votre façon de penser, d’aimer, d’agir et d’évoluer.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=profil#commande">Demander aussi mon portrait intérieur</a></div></div>`:`<div class="upsell"><strong style="color:var(--head)">Et au travail ?</strong> Le portrait professionnel applique la même lecture à votre vie professionnelle : vos métiers les plus alignés, l’analyse de votre poste et un plan d’action.<div style="margin-top:12px"><a class="btn" href="?c=${encodeURIComponent(code)}&t=pro#commande">Demander aussi mon portrait professionnel</a></div></div>`;
 const offrir=code=>`<p class="hint" style="margin-top:14px">Envie de faire découvrir Aligné·e ? <a href="offrir.html?c=${encodeURIComponent(code)}">Invitez vos proches ou offrez-leur un portrait</a>, sans rien prendre sur votre crédit.</p>`;
 let busy=false;
+// ===== Formulaire en 3 étapes (1.22, 09/12/2026) : mêmes champs, affichés par étape =====
+const selPills=(sid,bid)=>{const sl=$(sid),bx=$(bid);if(!sl||!bx)return;bx.innerHTML=[...sl.options].filter(o=>o.value).map(o=>`<button type="button" data-v="${esc(o.value)}">${esc(o.textContent)}</button>`).join("");
+  const sync=()=>bx.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===sl.value));
+  bx.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;sl.value=sl.value===x.dataset.v?"":x.dataset.v;sl.dispatchEvent(new Event("change",{bubbles:true}));sync()});sl.addEventListener("change",sync);sync()};
+selPills("sit","sitPills");selPills("but","butPills");
+const ouvrirMet=()=>{const v=$("sit").value+" "+$("but").value;if(/reconversion|recherche|Étudiant|Changer de métier|études/.test(v)&&$("fMet"))$("fMet").open=true};
+$("sit").addEventListener("change",ouvrirMet);$("but").addEventListener("change",ouvrirMet);
+let wCur=1;
+const wLab=n=>n===1?"environ 3 minutes en tout":n===2?(typeV()==="pro"?"votre situation":"votre moment"):"recevoir votre portrait";
+function wAp(){const el=$("wAp"),p=parseDate($("date").value);if(!p){el.hidden=true;return}
+  try{if(!pvDate||pvDate.txt!==p.txt)preview($("date").value)}catch(_){}
+  const d=(pvDoms||[]).filter(x=>!pvExcl.includes(x.g)).slice(0,3);if(!d.length){el.hidden=true;return}
+  const f=d[0].js&&d[0].js[0]?fleurSVG(d[0].js[0].ax,56):"";
+  el.innerHTML=`<p class="t">Votre aperçu gratuit</p><div class="r">${f}<p><b>Vos domaines les plus alignés</b><br>${d.map(x=>esc(x.g)).join(" · ")}</p></div><small>Calculé dans votre navigateur : rien n'est envoyé.</small>`;el.hidden=false}
+function wRecap(){const pro=typeV()==="pro",p=parseDate($("date").value),b=x=>`<button type="button" data-go="${x}">modifier</button>`;
+  const det=pro?[$("sit").value,$("job").value.trim(),$("but").value].filter(Boolean):[typeof ptMoment!=="undefined"?ptMoment:"",...(typeof ptThemes!=="undefined"?ptThemes:[])].filter(Boolean);
+  $("wRec").innerHTML=`<b>Récapitulatif</b> · ${pro?"Portrait professionnel":"Portrait intérieur"}${p?" · "+esc(p.txt):""} ${b(1)}${det.length?`<br>${det.map(esc).join(" · ")} ${b(2)}`:""}`}
+function wGo(n,scroll=true){wCur=n;[1,2,3].forEach(i=>{$("ws"+i).hidden=i!==n});$("wN").textContent=`Étape ${n} sur 3`;$("wLab").textContent=wLab(n);$("wBar").style.width=(n*100/3)+"%";
+  if(n===3)wRecap();if(scroll){const c=$("commande");if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:"smooth",block:"start"})}}
+function wSuite1(){const p=parseDate($("date").value);if(!p){$("w1msg").textContent="Indiquez votre date de naissance au format JJ/MM/AAAA, par exemple 25/02/1980.";$("date").focus();return}$("w1msg").textContent="";wAp();wGo(2)}
+$("wNext1").addEventListener("click",wSuite1);$("wNext2").addEventListener("click",()=>wGo(3));
+$("orderForm").addEventListener("click",e=>{const x=e.target.closest("[data-back],[data-go]");if(!x||!$("orderForm").contains(x))return;wGo(+(x.dataset.back||x.dataset.go))});
+$("date").addEventListener("change",wAp);$("date").addEventListener("blur",wAp);
+$("tryForm").addEventListener("submit",()=>setTimeout(wAp,0));
+document.querySelectorAll("input[name=type]").forEach(r=>r.addEventListener("change",()=>{$("wLab").textContent=wLab(wCur)}));
+// Entrée dans un champ des étapes 1 et 2 : passer à l'étape suivante, jamais envoyer ; date invalide à l'envoi : retour à l'étape 1
+$("orderForm").addEventListener("submit",e=>{if(wCur===1){e.preventDefault();e.stopImmediatePropagation();wSuite1();return}
+  if(wCur===2){e.preventDefault();e.stopImmediatePropagation();wGo(3);return}
+  if(!parseDate($("date").value)){e.preventDefault();e.stopImmediatePropagation();wGo(1);$("w1msg").textContent="Indiquez votre date de naissance au format JJ/MM/AAAA.";$("date").focus()}},true);
+if(parseDate($("date").value))wAp();
 $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("msg");m.className="msg err";
   const p=parseDate($("date").value),email=$("email").value.trim();
   if(!$("code").value.trim()){m.textContent="Indiquez votre code bêta.";$("code").focus();return}
