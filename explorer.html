@@ -247,7 +247,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const mem = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 const qs = new URLSearchParams(location.search);
 $("code").value = (qs.get("c") || mem.get("aligne_code") || "").toUpperCase(); $("date").value = qs.get("d") || mem.get("aligne_date") || "";
-const COL = p => p >= 80 ? "#5E8A63" : p >= 60 ? "#C17F4A" : "#A8452F", CL = p => p >= 80 ? "v" : p >= 60 ? "o" : "r";
+const COL = p => p >= 80 ? "#5E8A63" : p >= 45 ? "#C17F4A" : "#A8452F", CL = p => p >= 80 ? "v" : p >= 45 ? "o" : "r";
 const AXL = [["ame", "Motivation"], ["expression", "Action"], ["esprit", "Pensée"], ["chemin", "Direction"]];
 const fleur = (ax, z = 56) => `<svg width="${z}" height="${z}" viewBox="-26 -26 52 52" aria-hidden="true">${AXL.map(([k], i) => { const v = ax[k] / 100, L = 8 + 14 * v; return `<ellipse cx="0" cy="${(-L / 2 - 2).toFixed(1)}" rx="${(4 + 4 * v).toFixed(1)}" ry="${(L / 2).toFixed(1)}" fill="${COL(ax[k])}" opacity=".9" transform="rotate(${i * 90 - 45})"/>` }).join("")}<circle r="4" fill="#6B4A2A"/></svg>`;
 const ondes = (n, w = 78) => { let s = `<svg class="on" width="${w}" height="${Math.round(w * 44 / 78)}" viewBox="0 0 78 44" aria-label="${n} ondes sur 5"><circle cx="10" cy="22" r="5" fill="#6B4A2A"/>`; for (let i = 1; i <= 5; i++) { const r = 8 + i * 6.5; s += `<path d="M${(10 + r * Math.cos(-.9)).toFixed(1)} ${(22 + r * Math.sin(-.9)).toFixed(1)} A${r} ${r} 0 0 1 ${(10 + r * Math.cos(.9)).toFixed(1)} ${(22 + r * Math.sin(.9)).toFixed(1)}" fill="none" stroke="${i <= n ? "#C17F4A" : "#E8DCCB"}" stroke-width="3" stroke-linecap="round"/>` } return s + "</svg>" };
