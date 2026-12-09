@@ -215,7 +215,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
       <p class="msg" id="imsg" role="status"></p>
       <div class="hide" id="ires">
         <input id="ilien" readonly aria-label="Votre lien d'invitation">
-        <div class="ibtn"><button class="btn" id="icopy" type="button">Copier le lien</button><button class="btn ghost" id="ishare" type="button">Partager</button><a class="btn ghost" id="iwa" target="_blank" rel="noopener">WhatsApp</a></div>
+        <label for="imot" style="margin-top:12px">Votre message <small style="color:var(--mute);font-size:13px">(modifiable : il partira avec le lien)</small><textarea id="imot" rows="5" maxlength="600"></textarea></label>
+        <div class="ibtn"><a class="btn" id="iwa" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="btn ghost" id="imail">Envoyer par email</a><button class="btn ghost" id="ishare" type="button">Autre application</button><button class="btn ghost" id="icopy" type="button">Copier le message</button></div>
       </div>
     </div>
   </section>
@@ -251,7 +252,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const qs = new URLSearchParams(location.search);
 if (qs.get("c")) { $("code").value = qs.get("c").toUpperCase(); $("icode").value = qs.get("c").toUpperCase(); }
 // Lien d'invitation personnel : identifiant anonyme calculé par le serveur à partir du code
-const TXT = "Je t'invite à découvrir Aligné·e, un portrait de numérologie sur ton profil au travail et ta nature profonde. C'est gratuit pendant la bêta : ";
+const TXT = "J'ai testé Aligné·e, un portrait de numérologie qui m'a vraiment parlé : il décrit mes forces au travail, les métiers qui me correspondent et ma nature profonde. C'est gratuit pendant la bêta et je peux t'inviter : il te suffit d'indiquer ton prénom et ton email ici. Je suis curieux·se de savoir si tu t'y reconnais !";
+const msgComplet = () => ($("imot").value.trim() || TXT) + "\n" + $("ilien").value;
+const majEnvois = () => { $("iwa").href = "https://wa.me/?text=" + encodeURIComponent(msgComplet());
+  $("imail").href = "mailto:?subject=" + encodeURIComponent("Je t'invite à découvrir Aligné·e") + "&body=" + encodeURIComponent(msgComplet()); };
+$("imot").value = TXT; $("imot").addEventListener("input", majEnvois);
 $("igo").addEventListener("click", async () => {
   const m = $("imsg"), code = $("icode").value.trim().toUpperCase(); m.className = "msg";
   if (!code) { m.className = "msg err"; m.textContent = "Indiquez votre code bêta."; $("icode").focus(); return; }
@@ -261,13 +266,13 @@ $("igo").addEventListener("click", async () => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok || !j.ref) throw new Error(j.error || "Le lien n'a pas pu être créé. Réessayez dans un instant.");
     const lien = "https://dagiga.github.io/aligne-beta/invitation.html?src=invitation&r=" + j.ref;
-    $("ilien").value = lien; $("iwa").href = "https://wa.me/?text=" + encodeURIComponent(TXT + lien);
+    $("ilien").value = lien; majEnvois();
     $("ires").classList.remove("hide"); m.textContent = j.prenom ? `Votre prénom (${j.prenom}) apparaîtra sur la page d'invitation.` : "La page d'invitation n'affichera pas votre prénom.";
   } catch (x) { m.className = "msg err"; m.textContent = x.message === "Failed to fetch" ? "Connexion impossible. Vérifiez votre connexion et réessayez." : x.message; }
   $("igo").disabled = false;
 });
-$("icopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("ilien").value); $("icopy").textContent = "Lien copié"; } catch (e) { $("ilien").select(); } });
-$("ishare").addEventListener("click", async () => { const l = $("ilien").value; if (navigator.share) { try { await navigator.share({ title: "Aligné·e", text: TXT, url: l }); } catch (e) {} } else { try { await navigator.clipboard.writeText(TXT + l); $("ishare").textContent = "Texte copié"; } catch (e) {} } });
+$("icopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(msgComplet()); $("icopy").textContent = "Message copié"; } catch (e) { $("imot").select(); } });
+$("ishare").addEventListener("click", async () => { if (navigator.share) { try { await navigator.share({ title: "Aligné·e", text: $("imot").value.trim() || TXT, url: $("ilien").value }); } catch (e) {} } else { try { await navigator.clipboard.writeText(msgComplet()); $("ishare").textContent = "Message copié"; } catch (e) {} } });
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); const msg = $("msg"); msg.className = "msg";
   const err = (t, el) => { msg.textContent = t; msg.classList.add("err"); if (el) el.focus(); };
