@@ -219,7 +219,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     </div>
     <button class="btn" id="ouvrir" type="button" style="width:auto;margin-top:12px">Ouvrir mon explorateur</button>
     <p class="msg" id="msgP" role="status"></p>
-    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:var(--alt)" aria-hidden="true"><span id="demoF"></span><p class="hint" style="margin:0">Exemple : pour Camille, <strong>infirmière</strong> nourrit la motivation et la pensée, en partie l'action ; 12e sur 268 métiers, forte résonance.</p></div>
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:var(--alt)" aria-hidden="true"><span id="demoF"></span><p class="hint" style="margin:0">Exemple : pour Camille, <strong>infirmière</strong> nourrit la motivation, l'action et la direction, en partie la pensée ; 40e sur 268 métiers, forte résonance.</p></div>
     <p class="hint" style="margin:14px 0 0">Pas encore de code ? <a href="./#commande">Demandez votre portrait professionnel</a> : l'explorateur est inclus.</p>
   </div>
   <div class="box hide" id="app">
@@ -315,7 +315,7 @@ async function ouvrir() {
 }
 $("ouvrir").addEventListener("click", ouvrir); ["date", "code"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ouvrir() } }));
 $("changer").addEventListener("click", e => { e.preventDefault(); gen++; $("app").classList.add("hide"); $("porte").classList.remove("hide"); $("vue").innerHTML = ""; $("ficheBox").innerHTML = ""; $("mesBox").classList.add("hide"); quotaShow(null); deja = []; msg(""); $("date").focus() });
-$("demoF").innerHTML = fleur({ ame: 90, expression: 70, esprit: 90, chemin: 45 }, 60);
+$("demoF").innerHTML = fleur({ ame: 90, expression: 90, esprit: 45, chemin: 90 }, 60);
 // Sélection : 2 métiers au plus, uniquement du catalogue ; une saisie sans résultat ne touche pas à la sélection
 function mDraw() { $("metChips").innerHTML = sel.map((n, i) => `<span class="mchip">${esc(n)}<button type="button" data-i="${i}" aria-label="Retirer ${esc(n)}">×</button></span>`).join("");
   $("metQ").disabled = sel.length >= 2; $("metQ").placeholder = sel.length >= 2 ? "2 métiers choisis : retirez-en un pour changer" : sel.length ? "Un second métier pour comparer ? (facultatif)" : "Tapez un métier, par ex. pilote, infirmier, menuisier";
