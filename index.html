@@ -169,7 +169,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .pvrk{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#6B4A2A;color:#FFFDF8;font-size:12px;margin-right:8px}
 .pvax2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pvax2 div{background:var(--alt);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--soft)}.pvax2 .ch{display:inline-block;margin-top:3px}
 @media(max-width:640px){.pvax2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}
+.pvcta{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--alt)}.pvcta p{margin:0 0 10px;font-size:14px;color:var(--soft)}.pvcta .btn{width:100%;justify-content:center}.pvshare{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line)}.pvshare p{margin:0 0 8px;font-size:14px;color:var(--soft)}.pvsh{display:flex;flex-wrap:wrap;gap:8px}.pvsh .btn{flex:1 1 140px;min-height:40px;font-size:14px}
 .pvax div{border-radius:0 0 8px 8px}
 .extabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.extabs button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:8px 16px;font:500 15px "DM Sans",sans-serif;cursor:pointer}.extabs button[aria-selected=true]{background:var(--head);color:#FFFDF8;border-color:var(--head)}
 </style>
@@ -526,11 +526,47 @@ const MLIST=Object.entries(MET).flatMap(([g,o])=>Object.keys(o).map(n=>({n,g,k:n
 const mMsg=t=>{$("metMsg").textContent=t||""};
 function jobFind(raw,excl){const q=norm(String(raw||"").trim());if(q.length<2)return [];const w=q.split(/\s+/);
   return MLIST.map(x=>{const ws=x.k.split(/[\s,'’/()-]+/);if(!w.every(t=>x.k.includes(t)))return null;return {...x,s:(x.k.startsWith(q)?3:0)+(w.every(t=>ws.some(v=>v.startsWith(t)))?2:0)}}).filter(x=>x&&!(excl||[]).includes(x.n)).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n,"fr")).slice(0,8)}
+// 1.6 : image de partage « Mon métier vu par mon profil », dessinée dans le navigateur (aucune date de naissance, rien n'est envoyé)
+const QRM=["11111110111101000111101111111","10000010110001001100101000001","10111010010101101010101011101","10111010101110010101001011101","10111010001010111001101011101","10000010010111001111001000001","11111110101010101010101111111","00000000110010101111100000000","10110111011101000101001001011","01000101111001001111111110001","11110110110001001010010000110","01001000001010000011110010001","01011110000100110100100001100","00110001010000111101001000111","00010110011011001001001110111","00111101111110100000000110010","11010111000100100011100111010","00111100110100110100100101110","10110111111011111000001110100","00100001101001101100001100100","01011011100101111111111111100","00000000111100000111100011111","11111110111110101101101011010","10000010111111100010100011011","10111010010010010100111110100","10111010111100011101110111001","10111010100111101111100100101","10000010011000001000100011010","11111110110000110011111000010"];
+async function shareJob(nom,r,rang,tot,lab,n,fmt){const msg=$("pvShMsg");msg.textContent="Préparation de l'image…";
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const W=1080,H=fmt==="story"?1920:1080,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const S="'Cormorant Garamond',Georgia,serif",D="'DM Sans',system-ui,sans-serif",CR="#FFFDF8",MU="#CFE3D2";
+  g.fillStyle="#2F4A3A";g.fillRect(0,0,W,H);
+  const st=fmt==="story",X=90;let y=st?170:110;
+  g.fillStyle=CR;g.font=`600 64px ${S}`;g.textBaseline="alphabetic";g.fillText("Aligné·e",X,y);
+  g.fillStyle=MU;g.font=`400 34px ${D}`;g.textAlign="right";g.fillText("Mon métier vu par mon profil",W-X,y-6);g.textAlign="left";
+  y+=st?190:110;g.fillStyle=CR;let fs=st?96:78;g.font=`500 ${fs}px ${S}`;
+  const words=nom.split(" ");let line="",lines=[];for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>W-2*X&&line){lines.push(line);line=w}else line=t}lines.push(line);
+  if(lines.length>2){fs=Math.round(fs*.8);g.font=`500 ${fs}px ${S}`}
+  lines.slice(0,3).forEach((l,i)=>g.fillText(l,X,y+i*fs*1.05));y+=(Math.min(lines.length,3)-1)*fs*1.05;
+  // fleur
+  const fx=st?X+200:X+150,fy=y+(st?330:200),fz=st?7.2:5;const PC=p=>p>=80?"#8FC39A":p>=45?"#E3B867":"#E08A70";
+  ["ame","expression","esprit","chemin"].forEach((k,i)=>{const p=r.ax[k]||0,v=p/100,L=8+14*v,rx=4+4*v;g.save();g.translate(fx,fy);g.rotate((i*90-45)*Math.PI/180);g.fillStyle=PC(p);g.beginPath();g.ellipse(0,(-L/2-2)*fz,rx*fz,(L/2)*fz,0,0,2*Math.PI);g.fill();g.restore()});
+  g.fillStyle=CR;g.beginPath();g.arc(fx,fy,4*fz,0,2*Math.PI);g.fill();
+  // axes
+  const ax=st?X+450:X+360;let ay=fy-(st?110:85);g.font=`400 ${st?40:34}px ${D}`;
+  AX.forEach(([k,l])=>{const[c2,t]=AXN(r.ax[k]);g.fillStyle=c2==="v"?CR:c2==="o"?"#F2D59A":"#F2B8A6";g.fillText(l+" · "+(t==="peu nourri"?"à nourrir":t),ax,ay);ay+=st?80:64});
+  // rang
+  y=fy+(st?360:185);const bh=st?190:150;g.fillStyle=CR;g.beginPath();g.roundRect?g.roundRect(X,y,W-2*X,bh,28):g.rect(X,y,W-2*X,bh);g.fill();
+  const NIV=["","résonance faible","résonance modeste","bonne résonance","forte résonance","parmi mes métiers les plus alignés"][n]||"";g.fillStyle="#2F4A3A";g.font=`600 ${st?64:54}px ${S}`;g.fillText(ORD(rang)+" sur "+tot+" métiers",X+40,y+(st?88:70));g.font=`400 ${st?36:30}px ${D}`;g.fillText("pour mon profil · "+NIV,X+40,y+(st?146:118),W-2*X-260);
+  // ondes
+  const ox=W-X-170,oy=y+bh/2;g.fillStyle="#6B4A2A";g.beginPath();g.arc(ox,oy,12,0,2*Math.PI);g.fill();
+  for(let i=1;i<=5;i++){g.strokeStyle=i<=n?"#C17F4A":"#E6DACB";g.lineWidth=st?9:7;g.lineCap="round";g.beginPath();g.arc(ox,oy,14+i*(st?18:13),-Math.PI/3,Math.PI/3);g.stroke()}
+  // pied : QR + invitation
+  const qs=st?230:170,qx=W-X-qs,qy=H-(st?110:60)-qs,cell=qs/(QRM.length+2);g.fillStyle=CR;g.fillRect(qx,qy,qs,qs);g.fillStyle="#1F2A22";
+  QRM.forEach((row,i)=>[...row].forEach((b,j)=>{if(b==="1")g.fillRect(qx+cell*(j+1),qy+cell*(i+1),Math.ceil(cell),Math.ceil(cell))}));
+  g.fillStyle=CR;g.font=`500 ${st?58:48}px ${S}`;g.fillText("Et le vôtre ?",X,qy+qs*.42);g.fillStyle=MU;g.font=`400 ${st?32:28}px ${D}`;g.fillText("Découvrez votre résonance",X,qy+qs*.62);g.fillText("dagiga.github.io/aligne-beta",X,qy+qs*.8);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png"));const file=new File([blob],"aligne-mon-metier.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Aligné·e",text:"Mon métier vu par mon profil, et le vôtre ? https://dagiga.github.io/aligne-beta/"});msg.textContent=""}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent="Image téléchargée : vous pouvez la partager où vous voulez."}
+  }catch(e){msg.textContent=e&&e.name==="AbortError"?"":"L'image n'a pas pu être créée sur cet appareil."}}
 function pvJobDraw(){const el=$("pvJobRes");if(!el)return;if(!pvJobSel||!pvState){el.innerHTML="";return}
   const v=VEC[norm(pvJobSel)];if(!v){el.innerHTML="";return}const r=scoreRow(v.nom,v.v,pvState),A=ALIGN(r),tot=pvAll.length,rang=pvAll.filter(x=>CMP(x,r)<0).length+1,[n,lab0]=BANDE(rang,tot),ex=!pvDate,lab=ex?lab0.replace("votre profil","le profil de Camille"):lab0;
   el.innerHTML=`${ex?`<p class="note" style="margin:10px 0 0;color:var(--accT);font-weight:500">Pour Camille, l'exemple fictif. Indiquez votre date de naissance ci-dessus pour voir votre propre résultat.</p>`:""}<div class="row" style="margin-top:10px"><span><b style="font-weight:500">${esc(v.nom)}</b><small style="display:block;font-size:12.5px;font-weight:500">${esc(lab)}</small></span><span style="display:flex;gap:10px;align-items:center">${fleurSVG(r.ax,54)}<span style="text-align:center">${ondesSVG(n,72)}<small style="display:block;font-size:12.5px">${ORD(rang)} sur ${tot}</small></span></span></div>
   <div class="pvax2">${AX.map(([k,l])=>{const[c,t]=AXN(r.ax[k]);return `<div>${l}<br><span class="ch ${c}">${t}</span></div>`}).join("")}</div>${A?`<p class="note" style="margin:8px 0 0">${esc(A[1])}</p>`:""}
-  <div class="pvcta"><p>Pourquoi ce rang ? Le portrait professionnel détaille ce que ce métier vous apporte, ce qui peut vous user et comment l'ajuster à votre profil.</p><button type="button" class="btn" id="pvGo">Recevoir l'analyse complète de ce métier</button></div>`;
+  <div class="pvcta"><p>Pourquoi ce rang ? Le portrait professionnel détaille ce que ce métier vous apporte, ce qui peut vous user et comment l'ajuster à votre profil.</p><button type="button" class="btn" id="pvGo">Recevoir l'analyse complète de ce métier</button></div>${pvDate?`<div class="pvshare"><p><strong>Partagez ce résultat</strong> : une image avec ce métier, sa fleur et son rang, sans votre date de naissance.</p><div class="pvsh"><button type="button" class="btn ghost" data-fmt="story">Story (vertical)</button><button type="button" class="btn ghost" data-fmt="carre">Post carré</button></div><p class="note" id="pvShMsg" role="status"></p></div>`:""}`;
+  el.querySelectorAll(".pvsh button").forEach(b=>b.addEventListener("click",()=>shareJob(v.nom,r,rang,tot,lab0,n,b.dataset.fmt)));
   $("pvGo").addEventListener("click",()=>{const t=document.querySelector('input[name=type][value=pro]');if(t){t.checked=true;t.dispatchEvent(new Event("change",{bubbles:true}))}
     if($("job"))$("job").value=v.nom;if($("date")&&pvDate)$("date").value=pvDate;$("commande").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const c=$("code");if(c)c.focus({preventScroll:true})},600)})}
 let pvHi=-1;const pvClose=()=>{$("pvJobSug").hidden=true;$("pvJob").setAttribute("aria-expanded","false");pvHi=-1};
