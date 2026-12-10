@@ -200,6 +200,8 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 .invs{margin-top:26px;display:grid;gap:10px}
 .invc{background:var(--paper);border:1px solid var(--hair);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
 .ibtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.quand{border:0;padding:0;margin:0;display:grid;gap:8px}.quand legend{font-weight:400;color:var(--head);font-size:15px;padding:0;margin-bottom:6px}
+.qp{display:flex;flex-wrap:wrap;gap:6px}.qp button{min-height:0;width:auto;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;padding:7px 14px;font:400 14.5px "DM Sans",sans-serif;cursor:pointer}.qp button.on{background:var(--terre);color:#FFFDF8;border-color:var(--terre)}
 </style>
 </head>
 <body>
@@ -230,7 +232,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   </section>
 
   <h2 style="margin-top:34px">Offrir un portrait à un proche</h2>
-  <p class="lead">La personne reçoit par email une carte à votre nom, avec son propre code : elle pourra demander son <strong>portrait professionnel</strong> et son <strong>portrait intérieur</strong>. Ce cadeau ne prend rien sur votre crédit. Pendant la bêta, chaque code peut offrir jusqu'à 3 cadeaux.</p>
+  <p class="lead">La personne reçoit par email une carte à votre nom, avec son propre code : elle pourra demander son <strong>portrait professionnel</strong> et son <strong>portrait intérieur</strong>. Ce cadeau ne prend rien sur votre crédit. Pendant la bêta, chaque code peut offrir jusqu'à 3 cadeaux. Vous pouvez l'envoyer maintenant ou choisir une date, par exemple pour Noël ; vous le confirmez d'un clic depuis votre boîte mail, pour que personne ne puisse offrir à votre place.</p>
 
   <form id="f" novalidate>
     <div class="two">
@@ -243,6 +245,11 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
     </div>
     <label for="email">Son adresse email<input id="email" type="email" required maxlength="120" placeholder="julien@exemple.be"></label>
     <label for="mot">Un petit mot pour accompagner le cadeau <small>(facultatif)</small><textarea id="mot" rows="3" maxlength="300" placeholder="Pour t'aider dans ta réflexion sur ton nouveau projet…"></textarea></label>
+    <fieldset class="quand"><legend>Quand l'envoyer ?</legend>
+      <div class="qp" id="qp"></div>
+      <label for="qdate" class="hide" id="qdateLab">Date d'envoi (la carte part à 8 h)<input id="qdate" type="date"></label>
+    </fieldset>
+    <label for="moi">Votre email, pour confirmer le cadeau<input id="moi" type="email" maxlength="120" autocomplete="email" placeholder="prenom@exemple.be"><small style="color:var(--mute);font-size:13px">Si votre code a déjà une adresse, la confirmation partira à celle-là.</small></label>
     <label class="chk"><input type="checkbox" id="accord"><span>La personne est d'accord pour recevoir cet email. Il lui sera envoyé une seule fois, et son adresse ne servira qu'à ce cadeau et à ses portraits.</span></label>
     <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" id="go" type="submit">Envoyer le cadeau</button>
@@ -281,6 +288,17 @@ $("igo").addEventListener("click", async () => {
 });
 $("icopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(msgComplet()); $("icopy").textContent = "Message copié"; } catch (e) { $("imot").select(); } });
 $("ishare").addEventListener("click", async () => { if (navigator.share) { try { await navigator.share({ title: "Aligné·e", text: $("imot").value.trim() || TXT, url: $("ilien").value }); } catch (e) {} } else { try { await navigator.clipboard.writeText(msgComplet()); $("ishare").textContent = "Message copié"; } catch (e) {} } });
+// Date d'envoi : maintenant, raccourcis des fêtes s'ils sont à venir, ou une autre date (jusqu'à 3 mois), envoi à 8 h
+let QUAND = "";
+{ const jour = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Brussels" }), auj = jour(new Date()), max = jour(new Date(Date.now() + 91 * 864e5));
+  const an = +auj.slice(0, 4), opts = [["", "Maintenant"]];
+  [[`${an}-12-24`, "Le 24 décembre"], [`${an}-12-25`, "Le 25 décembre"], [`${an + (auj.slice(5) > "01-01" ? 1 : 0)}-01-01`, "Le 1er janvier"]].forEach(([d, l]) => { if (d > auj && d <= max) opts.push([d, l]); });
+  opts.push(["autre", "Une autre date"]);
+  $("qp").innerHTML = opts.map(([d, l]) => `<button type="button" data-q="${d}"${d === "" ? ' class="on"' : ""}>${l}</button>`).join("");
+  $("qdate").min = jour(new Date(Date.now() + 864e5)); $("qdate").max = max;
+  $("qp").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; QUAND = b.dataset.q;
+    $("qp").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("qdateLab").classList.toggle("hide", QUAND !== "autre");
+    $("go").textContent = QUAND === "" ? "Envoyer le cadeau" : "Programmer le cadeau"; }); }
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); const msg = $("msg"); msg.className = "msg";
   const err = (t, el) => { msg.textContent = t; msg.classList.add("err"); if (el) el.focus(); };
@@ -290,15 +308,23 @@ $("f").addEventListener("submit", async e => {
   const nom = $("nom").value.trim();
   if (!nom) return err("Indiquez le nom de famille de la personne.", $("nom"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("Indiquez une adresse email valide pour la personne.", $("email"));
+  const moi = $("moi").value.trim();
+  if (moi && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(moi)) return err("Votre adresse email n'est pas valide.", $("moi"));
+  if (QUAND === "autre" && !$("qdate").value) return err("Choisissez la date d'envoi.", $("qdate"));
+  const quand = QUAND === "autre" ? $("qdate").value : QUAND;
   if (!$("accord").checked) return err("Cochez la case qui confirme que la personne est d'accord pour recevoir l'email.");
-  const body = { code, de: $("de").value.trim(), pour, nom, email, mot: $("mot").value.trim(), accord: true, site: $("site").value };
-  $("go").disabled = true; msg.textContent = "Envoi du cadeau…";
+  const body = { code, de: $("de").value.trim(), pour, nom, email, mot: $("mot").value.trim(), moi, quand, accord: true, site: $("site").value };
+  $("go").disabled = true; msg.textContent = "Préparation du cadeau…";
   try {
     const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || "L'envoi n'a pas abouti. Réessayez dans un instant.");
     $("f").classList.add("hide");
-    $("done").innerHTML = `<strong>Votre cadeau est parti !</strong> ${esc(pour)} vient de recevoir sa carte Aligné·e par email (pensez à lui dire de regarder dans ses indésirables). Merci de faire connaître Aligné·e.<p style="margin:14px 0 0"><a href="offrir.html?c=${encodeURIComponent(code)}">Offrir un autre portrait</a></p>`;
+    const frD = d => d ? d.split("-").reverse().join("/") : "", encore = `<p style="margin:14px 0 0"><a href="offrir.html?c=${encodeURIComponent(code)}">Offrir un autre portrait</a></p>`;
+    $("done").innerHTML = j.etat === "a_confirmer"
+      ? `<strong>Presque fini : confirmez votre cadeau.</strong> Nous venons d'envoyer un lien de confirmation à ${esc(j.masque || "votre adresse")}. Dès votre clic, la carte de ${esc(pour)} partira ${j.date && QUAND !== "" ? "le " + esc(frD(j.date)) + " à 8 h" : "aussitôt"}. Pensez à vérifier vos indésirables ; le lien reste valable 7 jours.${encore}`
+      : j.etat === "programme" ? `<strong>C'est programmé.</strong> La carte de ${esc(pour)} partira le ${esc(frD(j.date))} à 8 h.${encore}`
+      : `<strong>Votre cadeau est parti !</strong> ${esc(pour)} vient de recevoir sa carte Aligné·e par email (pensez à lui dire de regarder dans ses indésirables). Merci de faire connaître Aligné·e.${encore}`;
     $("done").classList.remove("hide"); window.scrollTo({ top: 0 });
   } catch (x) { err(x.message === "Failed to fetch" ? "Connexion impossible. Vérifiez votre connexion et réessayez." : x.message); }
   $("go").disabled = false;
