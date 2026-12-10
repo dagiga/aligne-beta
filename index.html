@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="Aligné·e">
 <meta property="og:title" content="Aligné·e · votre portrait professionnel et intérieur">
 <meta property="og:description" content="Portrait de numérologie selon la méthode de résonance : vos métiers alignés et votre nature profonde, par David Girol Garcia. Bêta privée, accès sur invitation.">
-<meta property="og:url" content="https://dagiga.github.io/aligne-beta/">
-<meta property="og:image" content="https://dagiga.github.io/aligne-beta/og.jpg">
+<meta property="og:url" content="https://alignez-vous.be/">
+<meta property="og:image" content="https://alignez-vous.be/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aligné·e, la numérologie selon la méthode de résonance : portrait professionnel et portrait intérieur">
@@ -424,7 +424,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 </main>
 
-<footer><div class="wrap">Aligné·e 1.0.0 · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir ou inviter</a></div></footer>
+<footer><div class="wrap">Aligné·e 1.1.0 · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir ou inviter</a></div></footer>
 
 <script>
 (function(){const b=document.getElementById("menuBtn"),n=document.getElementById("menuNav");if(!b||!n)return;
@@ -590,7 +590,7 @@ async function shareJob(nom,r,rang,tot,lab,n,fmt){const msg=$("pvShMsg");msg.tex
   // pied : QR + invitation
   const qs=st?230:170,qx=W-X-qs,qy=H-(st?110:60)-qs,cell=qs/(QRM.length+2);g.fillStyle=CR;g.fillRect(qx,qy,qs,qs);g.fillStyle="#1F2A22";
   QRM.forEach((row,i)=>[...row].forEach((b,j)=>{if(b==="1")g.fillRect(qx+cell*(j+1),qy+cell*(i+1),Math.ceil(cell),Math.ceil(cell))}));
-  g.fillStyle=CR;g.font=`500 ${st?58:48}px ${S}`;g.fillText("Et le vôtre ?",X,qy+qs*.42);g.fillStyle=MU;g.font=`400 ${st?32:28}px ${D}`;g.fillText("Découvrez votre résonance",X,qy+qs*.62);g.fillText("dagiga.github.io/aligne-beta",X,qy+qs*.8);
+  g.fillStyle=CR;g.font=`500 ${st?58:48}px ${S}`;g.fillText("Et le vôtre ?",X,qy+qs*.42);g.fillStyle=MU;g.font=`400 ${st?32:28}px ${D}`;g.fillText("Découvrez votre résonance",X,qy+qs*.62);g.fillText("alignez-vous.be",X,qy+qs*.8);
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));const file=new File([blob],"aligne-mon-metier.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Aligné·e",text:"Mon métier vu par mon profil, et le vôtre ? "+lienPartage("partage")});msg.textContent=""}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent="Image téléchargée : vous pouvez la partager où vous voulez."}
@@ -673,7 +673,7 @@ try{const q=new URLSearchParams(location.search),ss=sessionStorage;VSRC=(q.get("
  if((VSRC||VREF)&&!new URLSearchParams(location.search).get("c")){const bd=$("invBand");if(bd)bd.hidden=false}}
 async function monRef(){const c=($("code").value||"").trim().toUpperCase();if(!/^(ALIGNE|ADMIN)-/.test(c))return "";try{const k="al_ref_"+c,v=sessionStorage.getItem(k);if(v!==null)return v;const r=await fetch(DEMANDE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"ref",code:c})});const j=await r.json();sessionStorage.setItem(k,j.ref||"");return j.ref||""}catch(e){return ""}}
 let MONREF="";const majRef=()=>monRef().then(r=>{MONREF=r}).catch(()=>{});
-const lienPartage=src=>"https://dagiga.github.io/aligne-beta/invitation.html?src="+src+(MONREF?"&r="+MONREF:"");
+const lienPartage=src=>"https://alignez-vous.be/invitation.html?src="+src+(MONREF?"&r="+MONREF:"");
 $("code").addEventListener("change",majRef);setTimeout(majRef,0);
 $("ncGo")&&$("ncGo").addEventListener("click",async()=>{const m=$("ncMsg"),pr=$("ncPrenom").value.trim(),em=$("ncEmail").value.trim();m.className="msg";
   if(!pr){m.className="msg err";m.textContent="Indiquez votre prénom.";return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent="Votre adresse email n'est pas valide.";return}
@@ -751,7 +751,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!p){m.textContent="Date de naissance attendue au format JJ/MM/AAAA.";$("date").focus();return}
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
-  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,src:VSRC,r:VREF,v:"1.0.0",
+  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,src:VSRC,r:VREF,v:"1.1.0",
     sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},...[2,3].map(n=>({metier:$("exm"+n).value.trim(),complement:!!$("job").value.trim(),raisons:exr[n].slice()}))].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});

@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="Aligné·e">
 <meta property="og:title" content="Aligné·e · offrir ou inviter">
 <meta property="og:description" content="Offrez à un proche ses portraits Aligné·e : le portrait professionnel et le portrait intérieur, rédigés à partir de sa date de naissance. Réservé aux bêta-testeurs.">
-<meta property="og:url" content="https://dagiga.github.io/aligne-beta/offrir.html">
-<meta property="og:image" content="https://dagiga.github.io/aligne-beta/og.jpg">
+<meta property="og:url" content="https://alignez-vous.be/offrir.html">
+<meta property="og:image" content="https://alignez-vous.be/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aligné·e, la numérologie selon la méthode de résonance : portrait professionnel et portrait intérieur">
@@ -257,7 +257,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   </form>
   <div class="done hide" id="done"></div>
 </main>
-<footer><div class="wrap">Aligné·e 1.0.0 · bêta · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></div></footer>
+<footer><div class="wrap">Aligné·e 1.1.0 · bêta · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></div></footer>
 
 <script>
 const WEBHOOK_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-cadeau";
@@ -280,7 +280,7 @@ $("igo").addEventListener("click", async () => {
     const r = await fetch(DEMANDE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lien", code, prenomVisible: $("ivis").checked }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok || !j.ref) throw new Error(j.error || "Le lien n'a pas pu être créé. Réessayez dans un instant.");
-    const lien = "https://dagiga.github.io/aligne-beta/invitation.html?src=invitation&r=" + j.ref;
+    const lien = "https://alignez-vous.be/invitation.html?src=invitation&r=" + j.ref;
     $("ilien").value = lien; majEnvois();
     $("ires").classList.remove("hide"); m.textContent = j.prenom ? `Votre prénom (${j.prenom}) apparaîtra sur la page d'invitation.` : "La page d'invitation n'affichera pas votre prénom.";
   } catch (x) { m.className = "msg err"; m.textContent = x.message === "Failed to fetch" ? "Connexion impossible. Vérifiez votre connexion et réessayez." : x.message; }
