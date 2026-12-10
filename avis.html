@@ -266,7 +266,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
   </form>
   <div class="done hide" id="done"><strong>Merci pour votre avis !</strong> Il a bien été enregistré. Vous pouvez donner un avis sur un autre portrait à tout moment.</div>
 </main>
-<footer><div class="wrap">Aligné·e · bêta · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></div></footer>
+<footer><div class="wrap">Aligné·e 1.0.0 · bêta · contact : <a href="mailto:aligne.portrait@gmail.com">aligne.portrait@gmail.com</a></div></footer>
 
 <script>
 const WEBHOOK_URL = "https://raspberrypi.tail42bde7.ts.net:8443/webhook/aligne-avis";
@@ -290,7 +290,7 @@ $("f").addEventListener("submit", async e => {
   if (!code) { msg.textContent = "Indiquez votre code bêta."; msg.classList.add("err"); return; }
   if (!pick("justesse")) { msg.textContent = "Indiquez au moins dans quelle mesure le portrait vous ressemble."; msg.classList.add("err"); return; }
   const type = pick("type");
-  const body = { code, type, justesse: pick("justesse"), dim_plus: $("dim_plus").value, dim_moins: $("dim_moins").value,
+  const body = { code, type, v: qs.get("v") || "", justesse: pick("justesse"), dim_plus: $("dim_plus").value, dim_moins: $("dim_moins").value,
     clarte: pick("clarte"), flou: $("flou").value, utilite: pick("utilite"), metiers: type === "pro" ? pick("metiers") : "", metiers_vus: type === "pro" ? pick("metiers_vus") : "", apercu: pick("apercu"),
     met_plus: type === "pro" ? $("met_plus").value : "", met_cote: type === "pro" ? $("met_cote").value : "", sur_mesure: type === "pro" ? pick("sur_mesure") : "",
     servi: Array.from(document.querySelectorAll("input[name=servi]:checked")).map(x => x.value),
