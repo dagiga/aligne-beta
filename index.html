@@ -424,7 +424,7 @@ footer{background:var(--terre);color:#F0E6D3;margin-top:64px}footer .wrap{paddin
 </section>
 </main>
 
-<footer><div class="wrap">Aligné·e 1.1.2 · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir ou inviter</a></div></footer>
+<footer><div class="wrap">Aligné·e 1.2.0 · bêta. Outil de réflexion personnelle fondé sur la numérologie, sans valeur scientifique démontrée, à ne pas utiliser pour recruter ou évaluer. <a href="#confidentialite">Confidentialité</a> · <a href="offrir.html">Offrir ou inviter</a></div></footer>
 
 <script>
 (function(){const b=document.getElementById("menuBtn"),n=document.getElementById("menuNav");if(!b||!n)return;
@@ -752,7 +752,7 @@ $("orderForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)re
   if(!p){m.textContent="Date de naissance attendue au format JJ/MM/AAAA.";$("date").focus();return}
   if(!$("consent").checked||!$("aware").checked){m.textContent="Cochez les deux cases pour continuer.";return}
   const pro=typeV()==="pro";
-  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,src:VSRC,r:VREF,v:"1.1.2",
+  const body={code:$("code").value.trim(),type:typeV(),email,prenom:$("prenom").value.trim(),date:p.txt,consent:true,site:$("site").value,src:VSRC,r:VREF,v:"1.2.0",
     sit:pro?$("sit").value:"",job:pro?$("job").value.trim():"",ctx:"",secteur:pro?$("secteur").value.trim():"",taches:pro?$("taches").value.trim():"",plait:pro?$("plait").value.trim():"",pese:pro?$("pese").value.trim():"",attente:pro?$("but").value:"",precision:pro?$("precision").value.trim():"",metiers:pro?msel.slice(0,3):[],exclus:pro?exSel.slice():[],univers:pro?uvSel.slice(0,3):[],exerces:pro?[{metier:!$("aimeBox").hidden?$("job").value.trim():"",complement:false,raisons:exr[1].slice()},...[2,3].map(n=>({metier:$("exm"+n).value.trim(),complement:!!$("job").value.trim(),raisons:exr[n].slice()}))].filter(x=>x.metier):[],interieur:pro?null:{moment:ptMoment,themes:ptThemes.slice(),question:$("ptQuestion").value.trim(),travail:$("ptTravail").value.trim()}};
   busy=true;$("send").disabled=true;m.className="msg";m.textContent="Envoi de votre demande…";
   try{const r=await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
